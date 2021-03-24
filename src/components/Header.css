@@ -11,8 +11,11 @@ header {
 }
 
 header span {
-  font-size: 32px;
+  font-size: 36px;
   font-weight: bold;
+  font-family: 'Barcelony';
+  color: #ffdf58;
+  letter-spacing: 3px;
 }
 
 header ul {
