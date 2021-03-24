@@ -1,4 +1,4 @@
-import './HowAreYou.css';
+import { isMobile } from "react-device-detect";import './HowAreYou.css';
 import images from '../assets';
 
 function HowAreYou() {
@@ -26,19 +26,23 @@ function HowAreYou() {
         <div className="image-container"><img src={images.img18} alt="test" /></div>
         <div className="image-container"><img src={images.img19} alt="test" /></div>
         <div className="image-container"><img src={images.img20} alt="test" /></div>
-        <div className="image-container"><img src={images.img21} alt="test" /></div>
-        <div className="image-container"><img src={images.img22} alt="test" /></div>
-        <div className="image-container"><img src={images.img23} alt="test" /></div>
-        <div className="image-container"><img src={images.img24} alt="test" /></div>
-        <div className="image-container"><img src={images.img25} alt="test" /></div>
-        <div className="image-container"><img src={images.img26} alt="test" /></div>
-        <div className="image-container"><img src={images.img27} alt="test" /></div>
-        <div className="image-container"><img src={images.img28} alt="test" /></div>
-        <div className="image-container"><img src={images.img29} alt="test" /></div>
-        <div className="image-container"><img src={images.img30} alt="test" /></div>
-        <div className="image-container"><img src={images.img31} alt="test" /></div>
-        <div className="image-container"><img src={images.img32} alt="test" /></div>
-        <div className="image-container"><img src={images.img33} alt="test" /></div>
+        {!isMobile && (
+          <>
+            <div className="image-container"><img src={images.img21} alt="test" /></div>
+            <div className="image-container"><img src={images.img22} alt="test" /></div>
+            <div className="image-container"><img src={images.img23} alt="test" /></div>
+            <div className="image-container"><img src={images.img24} alt="test" /></div>
+            <div className="image-container"><img src={images.img25} alt="test" /></div>
+            <div className="image-container"><img src={images.img26} alt="test" /></div>
+            <div className="image-container"><img src={images.img27} alt="test" /></div>
+            <div className="image-container"><img src={images.img28} alt="test" /></div>
+            <div className="image-container"><img src={images.img29} alt="test" /></div>
+            <div className="image-container"><img src={images.img30} alt="test" /></div>
+            <div className="image-container"><img src={images.img31} alt="test" /></div>
+            <div className="image-container"><img src={images.img32} alt="test" /></div>
+            <div className="image-container"><img src={images.img33} alt="test" /></div>
+          </>
+        )}
       </div>
     </div>
   );
