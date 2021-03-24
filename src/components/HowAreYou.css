@@ -6,8 +6,9 @@
 }
 
 .how-are-you h1 {
-  font-size: 80px;
+  font-size: 5em;
   text-align: center;
+  padding: 0 20px;
 }
 
 .content {
@@ -63,9 +64,13 @@
 }
 
 @media only screen and (max-width: 650px) {
+  .how-are-you h1 {
+    font-size: 3em;
+  }
+
   .content img {
-    max-width: 100px;
-    max-height: 100px;
+    max-width: 80px;
+    max-height: 80px;
   }  
 }
 

@@ -29,8 +29,10 @@
 
 .how-we-are .things div {
   margin: 40px;
-  width: 350px;
-  height: 350px;
+  width: 25vw;
+  height: 25vw;
+  min-width: 200px;
+  min-height: 200px;
   background-color: white;
   border-radius: 20px;
   overflow: hidden;
