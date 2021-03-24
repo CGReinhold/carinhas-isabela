@@ -1,0 +1,69 @@
+.info-content {
+  background-color: #ffdf58;
+  padding: 100px 0 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.info-content h3 {
+  color: #000;
+  font-size: 42px;
+  margin: 0;
+}
+
+.margin-paragraph {
+  margin-top: 50px;
+  font-weight: bold;
+}
+
+.description {
+  margin-top: 50px;
+  margin-bottom: 150px;
+  padding: 0 50px;
+}
+
+.info-content p {
+  color: #000;
+  font-size: 26px;
+  text-align: center;
+  padding: 0;
+  line-height: 1.4rem;
+}
+
+.info-content img {
+  max-width: 500px
+}
+
+.face-carrousel {
+  display: flex;
+  align-items: center;
+  animation: move 40s linear infinite;
+
+}
+
+.face-carrousel .carrousel-image img {
+  max-height: 200px;
+  max-width: 200px;
+  margin: 0 50px;
+  animation: rotation 2.5s linear infinite;
+}
+
+@keyframes rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(359deg);
+  }
+}
+
+@keyframes move {
+  from {
+    transform: translateX(-25%);
+  }
+  to {
+    transform: translateX(25%);
+  }
+}
