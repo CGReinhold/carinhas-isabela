@@ -7,6 +7,7 @@
 
 .how-are-you h1 {
   font-size: 80px;
+  text-align: center;
 }
 
 .content {
@@ -59,4 +60,18 @@
   padding: 10px;
   text-align: center;
   width: 100%;
+}
+
+@media only screen and (max-width: 650px) {
+  .content img {
+    max-width: 100px;
+    max-height: 100px;
+  }  
+}
+
+@media (hover: none) {
+  .content img {
+    filter: none;
+    opacity: 1;
+  }
 }
