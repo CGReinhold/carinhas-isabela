@@ -1,48 +1,59 @@
 import { isMobile } from "react-device-detect";import './HowAreYou.css';
 import images from '../assets';
 
+const carinhas = [
+  { image: images.artificialismo, name: "Artificialismo" },
+  { image: images.carinho, name: "Carinho" },
+  { image: images.complexidade, name: "Complexidade" },
+  { image: images.crenca, name: "Crença" },
+  { image: images.descrenca, name: "Descrença" },
+  { image: images.img6, name: "img6" },
+  { image: images.despreocupacao, name: "Despreocupação" },
+  { image: images.duvidas, name: "Dúvidas" },
+  { image: images.falsidade, name: "Falsidade" },
+  { image: images.frieza, name: "Frieza" },
+  { image: images.histeria, name: "Histeria" },
+  { image: images.ilusao, name: "Ilusão" },
+  { image: images.indiferenca, name: "Indiferença" },
+  { image: images.inocencia, name: "Inocência" },
+  { image: images.miseria, name: "Miséria" },
+  { image: images.ocultacao, name: "Ocultação" },
+  { image: images.ordinariedade, name: "Ordinariedade" },
+  { image: images.perfeicao, name: "Perfeição" },
+  { image: images.plenitude, name: "Plenitude" },
+  { image: images.reflexao, name: "Reflexão" },
+  { image: images.surpresa, name: "Surpresa" },
+  { image: images.tedio, name: "Tédio" },
+  { image: images.tolice, name: "Tolice" },
+  { image: images.tranquilidade, name: "Tranquilidade" },
+  { image: images.img25, name: "img25" },
+  { image: images.img26, name: "img26" },
+  { image: images.img27, name: "img27" },
+  { image: images.img28, name: "img28" },
+  { image: images.img29, name: "img29" },
+  { image: images.img30, name: "img30" },
+  { image: images.img31, name: "img31" },
+  { image: images.img32, name: "img32" },
+  { image: images.img33, name: "img33" },
+];
+
 function HowAreYou() {
+  const takeRandom = (amount: number) => {
+    const shuffled = carinhas.sort(() => 0.5 - Math.random());
+    return shuffled.slice(0, amount);
+  }
+
+  const carinhasMostradas = isMobile ? takeRandom(20) : carinhas;
+
   return (
     <div className="how-are-you">
       <h1>Como você está se sentindo?</h1>
       <div className="content">
-        <div className="image-container"><img src={images.img1} alt="test" /></div>
-        <div className="image-container"><img src={images.img2} alt="test" /></div>
-        <div className="image-container"><img src={images.img3} alt="test" /></div>
-        <div className="image-container"><img src={images.img4} alt="test" /></div>
-        <div className="image-container"><img src={images.img5} alt="test" /></div>
-        <div className="image-container"><img src={images.img6} alt="test" /></div>
-        <div className="image-container"><img src={images.img7} alt="test" /></div>
-        <div className="image-container"><img src={images.img8} alt="test" /></div>
-        <div className="image-container"><img src={images.img9} alt="test" /></div>
-        <div className="image-container"><img src={images.img10} alt="test" /></div>
-        <div className="image-container"><img src={images.img11} alt="test" /></div>
-        <div className="image-container"><img src={images.img12} alt="test" /></div>
-        <div className="image-container"><img src={images.img13} alt="test" /></div>
-        <div className="image-container"><img src={images.img14} alt="test" /></div>
-        <div className="image-container"><img src={images.img15} alt="test" /></div>
-        <div className="image-container"><img src={images.img16} alt="test" /></div>
-        <div className="image-container"><img src={images.img17} alt="test" /></div>
-        <div className="image-container"><img src={images.img18} alt="test" /></div>
-        <div className="image-container"><img src={images.img19} alt="test" /></div>
-        <div className="image-container"><img src={images.img20} alt="test" /></div>
-        {!isMobile && (
-          <>
-            <div className="image-container"><img src={images.img21} alt="test" /></div>
-            <div className="image-container"><img src={images.img22} alt="test" /></div>
-            <div className="image-container"><img src={images.img23} alt="test" /></div>
-            <div className="image-container"><img src={images.img24} alt="test" /></div>
-            <div className="image-container"><img src={images.img25} alt="test" /></div>
-            <div className="image-container"><img src={images.img26} alt="test" /></div>
-            <div className="image-container"><img src={images.img27} alt="test" /></div>
-            <div className="image-container"><img src={images.img28} alt="test" /></div>
-            <div className="image-container"><img src={images.img29} alt="test" /></div>
-            <div className="image-container"><img src={images.img30} alt="test" /></div>
-            <div className="image-container"><img src={images.img31} alt="test" /></div>
-            <div className="image-container"><img src={images.img32} alt="test" /></div>
-            <div className="image-container"><img src={images.img33} alt="test" /></div>
-          </>
-        )}
+        {carinhasMostradas.map(carinha => (
+          <div key={carinha.name} data-name={carinha.name} className="image-container">
+            <img src={carinha.image} alt={carinha.name} />
+          </div>
+        ))}
       </div>
     </div>
   );

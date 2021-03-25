@@ -70,5 +70,9 @@
   .footer img {
     max-height: 100px;
     max-width: 100px;
-  }  
+  }
+  
+  .footer .loja {
+    font-size: 18px;
+  }
 }
