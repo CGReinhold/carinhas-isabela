@@ -3,7 +3,7 @@ import carinho from './carinho.png';
 import complexidade from './complexidade.png';
 import crenca from './crenca.png';
 import descrenca from './descrenca.png';
-import img6 from './6.png';
+import calma from './calma.png';
 import despreocupacao from './despreocupacao.png';
 import duvidas from './duvidas.png';
 import falsidade from './falsidade.png';
@@ -22,15 +22,16 @@ import surpresa from './surpresa.png';
 import tedio from './tedio.png';
 import tolice from './tolice.png';
 import tranquilidade from './tranquilidade.png';
-import img25 from './25.png';
-import img26 from './26.png';
-import img27 from './27.png';
-import img28 from './28.png';
-import img29 from './29.png';
-import img30 from './30.png';
-import img31 from './31.png';
-import img32 from './32.png';
-import img33 from './33.png';
+import criatividade from './criatividade.png';
+import devaneio from './devaneio.png';
+import levesa from './levesa.png';
+import diversao from './diversao.png';
+import euforia from './euforia.png';
+import mudanca from './mudanca.png';
+import paranoia from './paranoia.png';
+import pavor from './pavor.png';
+import sossego from './sossego.png';
+
 import lugar from './lugar.jpg';
 import pin from './pins.jpg';
 import quadro from './quadros.jpg';
@@ -43,7 +44,7 @@ const images = {
   complexidade,
   crenca,
   descrenca,
-  img6,
+  calma,
   despreocupacao,
   duvidas,
   falsidade,
@@ -62,15 +63,15 @@ const images = {
   tedio,
   tolice,
   tranquilidade,
-  img25,
-  img26,
-  img27,
-  img28,
-  img29,
-  img30,
-  img31,
-  img32,
-  img33,
+  criatividade,
+  devaneio,
+  levesa,
+  diversao,
+  euforia,
+  mudanca,
+  paranoia,
+  pavor,
+  sossego,
 
   //outros
   lugar,

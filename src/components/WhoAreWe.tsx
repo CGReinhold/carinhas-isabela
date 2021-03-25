@@ -1,5 +1,5 @@
 import './WhoAreWe.css';
-import images from '../assets';
+import { carinhas } from '../constants/carinhas';
 
 function WhoAreWe() {
   return (
@@ -14,39 +14,11 @@ function WhoAreWe() {
         <p className="margin-paragraph">Se permita e nos permita.</p>
       </div>
       <div className="face-carrousel">
-        <div className="carrousel-image"><img src={images.artificialismo} alt="Artificialismo" /></div>
-        <div className="carrousel-image"><img src={images.carinho} alt="Carinho" /></div>
-        <div className="carrousel-image"><img src={images.complexidade} alt="Complexidade" /></div>
-        <div className="carrousel-image"><img src={images.crenca} alt="Crença" /></div>
-        <div className="carrousel-image"><img src={images.descrenca} alt="Descrença" /></div>
-        <div className="carrousel-image"><img src={images.img6} alt="img6" /></div>
-        <div className="carrousel-image"><img src={images.despreocupacao} alt="Despreocupação" /></div>
-        <div className="carrousel-image"><img src={images.duvidas} alt="Dúvidas" /></div>
-        <div className="carrousel-image"><img src={images.falsidade} alt="Falsidade" /></div>
-        <div className="carrousel-image"><img src={images.frieza} alt="Frieza" /></div>
-        <div className="carrousel-image"><img src={images.histeria} alt="Histeria" /></div>
-        <div className="carrousel-image"><img src={images.ilusao} alt="Ilusão" /></div>
-        <div className="carrousel-image"><img src={images.indiferenca} alt="Indiferença" /></div>
-        <div className="carrousel-image"><img src={images.inocencia} alt="Inocência" /></div>
-        <div className="carrousel-image"><img src={images.miseria} alt="Miséria" /></div>
-        <div className="carrousel-image"><img src={images.ocultacao} alt="Ocultação" /></div>
-        <div className="carrousel-image"><img src={images.ordinariedade} alt="Ordinariedade" /></div>
-        <div className="carrousel-image"><img src={images.perfeicao} alt="Perfeição" /></div>
-        <div className="carrousel-image"><img src={images.plenitude} alt="Plenitude" /></div>
-        <div className="carrousel-image"><img src={images.reflexao} alt="Reflexão" /></div>
-        <div className="carrousel-image"><img src={images.surpresa} alt="Surpresa" /></div>
-        <div className="carrousel-image"><img src={images.tedio} alt="Tédio" /></div>
-        <div className="carrousel-image"><img src={images.tolice} alt="Tolice" /></div>
-        <div className="carrousel-image"><img src={images.tranquilidade} alt="Tranquilidade" /></div>
-        <div className="carrousel-image"><img src={images.img25} alt="img25" /></div>
-        <div className="carrousel-image"><img src={images.img26} alt="img26" /></div>
-        <div className="carrousel-image"><img src={images.img27} alt="img27" /></div>
-        <div className="carrousel-image"><img src={images.img28} alt="img28" /></div>
-        <div className="carrousel-image"><img src={images.img29} alt="img29" /></div>
-        <div className="carrousel-image"><img src={images.img30} alt="img30" /></div>
-        <div className="carrousel-image"><img src={images.img31} alt="img31" /></div>
-        <div className="carrousel-image"><img src={images.img32} alt="img32" /></div>
-        <div className="carrousel-image"><img src={images.img33} alt="img33" /></div>
+        {carinhas.map(carinha => (
+          <div key={carinha.name} data-name={carinha.name} className="carrousel-image">
+            <img src={carinha.image} alt={carinha.name} />
+          </div>
+        ))}
       </div>
     </div>
   );

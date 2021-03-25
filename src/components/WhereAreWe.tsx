@@ -13,7 +13,7 @@ function WhereAreWe() {
         <img src={images.ocultacao} alt="Ocultação" />
         <img src={images.descrenca} alt="Descrença" />
         <img src={images.reflexao} alt="Reflexão" />
-        <img src={images.img6} alt="img6" />
+        <img src={images.euforia} alt="Euforia" />
         <img src={images.surpresa} alt="Surpresa" />
         <img src={images.ilusao} alt="Ilusão" />
         <img src={images.miseria} alt="Miséria" />
