@@ -24,7 +24,7 @@ import tolice from './tolice.png';
 import tranquilidade from './tranquilidade.png';
 import criatividade from './criatividade.png';
 import devaneio from './devaneio.png';
-import levesa from './levesa.png';
+import leveza from './levesa.png';
 import diversao from './diversao.png';
 import euforia from './euforia.png';
 import mudanca from './mudanca.png';
@@ -65,7 +65,7 @@ const images = {
   tranquilidade,
   criatividade,
   devaneio,
-  levesa,
+  leveza,
   diversao,
   euforia,
   mudanca,

@@ -29,7 +29,7 @@ export const carinhas = [
   { image: images.devaneio, name: "Devaneio" },
   { image: images.diversao, name: "Diversão" },
   { image: images.euforia, name: "Euforia" },
-  { image: images.levesa, name: "Levesa" },
+  { image: images.leveza, name: "Leveza" },
   { image: images.mudanca, name: "Mudança" },
   { image: images.paranoia, name: "Paranoia" },
   { image: images.pavor, name: "Pavor" },
