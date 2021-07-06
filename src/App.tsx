@@ -5,8 +5,11 @@ import WhereAreWe from './components/WhereAreWe';
 import HowWeAre from './components/HowWeAre';
 import Header from './components/Header';
 
+import Museum from './museum/museum';
+
 function App() {
   return (
+    // <Museum />
     <div className="app">
       <Header />
       <HowAreYou />
