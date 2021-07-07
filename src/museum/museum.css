@@ -27,6 +27,15 @@ img {
   position: absolute;
 }
 
+.bench {
+  width: 400px;
+  position: absolute;
+}
+
+.bench.rotate {
+  transform: scaleX(-1);
+}
+
 .move-buttons {
   position: absolute;
   bottom: 24px;

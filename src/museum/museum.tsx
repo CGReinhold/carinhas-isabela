@@ -1,4 +1,6 @@
 import map from '../assets/museu/map.png';
+import bench from '../assets/museu/bench.png';
+import wallCorners from '../assets/museu/wallCorners.png';
 import grid from '../assets/museu/grid.png';
 import character from '../assets/museu/character.png';
 import aButton from '../assets/museu/a.png';
@@ -8,11 +10,13 @@ import './museum.css';
 import { useState } from 'react';
 import { useArrowNavigation } from '../hooks/useArrowNavigation';
 import { useCallback } from 'react';
-import { Coordinate, getMapPosition, getCarinhaPosition } from '../utils/Positions';
-import { canMove, Move, isFacingCarinha, canMoveDown, canMoveLeft, canMoveRight, canMoveUp, getFacedCarinha } from '../utils/Movement';
+import { getMapPosition, getCarinhaPosition, getBenchPosition, isBehindWall } from '../utils/Positions';
+import { canMove, canMoveDown, canMoveLeft, canMoveRight, canMoveUp, isFacingCarinha, getFacedCarinha } from '../utils/Movement';
 import carinhas, { Carinha } from './carinhas';
+import benches from './benches';
 import InfoBox from './infoBox';
 import { useKeyPressedOnce } from '../hooks/useKeyPressedOnce';
+import { Coordinate, Move } from '../model';
 
 const initialPosition = {
   x: 1,
@@ -25,24 +29,32 @@ const Museum = () => {
   const [faced, setFaced] = useState<Carinha | undefined>(undefined);
 
   const onUp = useCallback(() => {
-    setCoord(curr => canMove('up', curr) ? ({ x: curr.x, y: curr.y - 1 }) : curr);
-    setDir('up');
-  }, []);
+    if (!faced) {
+      setCoord(curr => canMove('up', curr) ? ({ x: curr.x, y: curr.y - 1 }) : curr);
+      setDir('up');
+    }
+  }, [faced]);
 
   const onDown = useCallback(() => {
-    setCoord(curr => canMove('down', curr) ? ({ x: curr.x, y: curr.y + 1 }) : curr);
-    setDir('down');
-  }, []);
+    if (!faced) {
+      setCoord(curr => canMove('down', curr) ? ({ x: curr.x, y: curr.y + 1 }) : curr);
+      setDir('down');
+    }
+  }, [faced]);
 
   const onRight = useCallback(() => {
-    setCoord(curr => canMove('right', curr) ? ({ x: curr.x + 1, y: curr.y }) : curr);
-    setDir('right');
-  }, []);
+    if (!faced) {
+      setCoord(curr => canMove('right', curr) ? ({ x: curr.x + 1, y: curr.y }) : curr);
+      setDir('right');
+    }
+  }, [faced]);
 
   const onLeft = useCallback(() => {
-    setCoord(curr => canMove('left', curr) ? ({ x: curr.x - 1, y: curr.y }) : curr);
-    setDir('left');
-  }, []);
+    if (!faced) {
+      setCoord(curr => canMove('left', curr) ? ({ x: curr.x - 1, y: curr.y }) : curr);
+      setDir('left');
+    }
+  }, [faced]);
 
   const onSee = useCallback(() => setFaced(getFacedCarinha(dir, coord)), [coord, dir]);
 
@@ -72,6 +84,31 @@ const Museum = () => {
           left: `calc(50% - ${pos.left}px)`,
         }}
       />
+
+      {isBehindWall(coord) && (
+        <img
+          alt="you"
+          className="character"
+          src={character} 
+        />
+      )}
+
+      {benches.map(b => {
+        const posC = getBenchPosition(coord, b);
+        return (
+          <img
+            key={b.key}
+            alt={b.key}
+            className={'bench' + (b.dir === 'right' ? ' rotate' : '')}
+            src={bench}
+            style={{
+              top: `calc(50% + ${posC.top}px)`,
+              left: `calc(50% - ${posC.left}px)`,
+            }}
+          />
+        );
+      })}
+
       <img
         alt="museu"
         className="planta"
@@ -96,10 +133,22 @@ const Museum = () => {
           />
         );
       })}
+      {!isBehindWall(coord) && (
+        <img
+          alt="you"
+          className="character"
+          src={character} 
+        />
+      )}
+
       <img
-        alt="you"
-        className="character"
-        src={character} 
+        alt="cantos"
+        className="planta"
+        src={wallCorners} 
+        style={{
+          top: `calc(50% + ${pos.top}px)`,
+          left: `calc(50% - ${pos.left}px)`,
+        }}
       />
 
       {faced ? (

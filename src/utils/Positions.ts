@@ -1,14 +1,7 @@
+import map from '../museum/museumMap';
+import { Coordinate, Position } from '../model';
 import { Carinha } from '../museum/carinhas';
-
-export interface Coordinate {
-  x: number;
-  y: number;
-}
-
-export interface Position {
-  left: number;
-  top: number;
-}
+import { Bench } from '../museum/benches';
 
 const offset = {
   left: 66,
@@ -36,4 +29,24 @@ export const getCarinhaPosition = (charCoord: Coordinate, carinha: Carinha): Pos
       (charCoord.x * VERTICAL_MOVE - charCoord.y * VERTICAL_MOVE)
       - VERTICAL_MOVE - VERTICAL_MOVE ,
   };
+};
+
+export const getBenchPosition = (charCoord: Coordinate, bench: Bench): Position => {
+  return {
+    left:
+      (-bench.x * HORIZONTAL_MOVE - bench.y * HORIZONTAL_MOVE) +
+      (charCoord.x * HORIZONTAL_MOVE + charCoord.y * HORIZONTAL_MOVE),
+    top:
+      (-bench.x * VERTICAL_MOVE + bench.y * VERTICAL_MOVE) +
+      (charCoord.x * VERTICAL_MOVE - charCoord.y * VERTICAL_MOVE) - 15,
+  };
+};
+
+export const isBehindWall = (coord: Coordinate): boolean => {  
+  const bottom = map[coord.y + 1][coord.x];
+  const left = map[coord.y][coord.x - 1];
+  const bottomLeft = map[coord.y + 1][coord.x - 1];
+  const checks = [bottom, left, bottomLeft];
+
+  return checks.some(c => c === 1 || c === 2);
 };

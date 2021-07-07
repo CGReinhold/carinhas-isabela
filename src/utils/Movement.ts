@@ -1,8 +1,6 @@
-import { Coordinate } from "./Positions";
 import map from '../museum/museumMap';
 import carinhas, { Carinha } from '../museum/carinhas';
-
-export type Move = 'up' | 'down' | 'right' | 'left';
+import { Coordinate, Move } from "../model";
 
 const allowedTiles = [0, 2];
 
