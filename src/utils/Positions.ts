@@ -1,4 +1,4 @@
-import { Carinha } from "../museum/carinhas";
+import { Carinha } from '../museum/carinhas';
 
 export interface Coordinate {
   x: number;
@@ -30,10 +30,10 @@ export const getCarinhaPosition = (charCoord: Coordinate, carinha: Carinha): Pos
     left:
       (-carinha.x * HORIZONTAL_MOVE - carinha.y * HORIZONTAL_MOVE) +
       (charCoord.x * HORIZONTAL_MOVE + charCoord.y * HORIZONTAL_MOVE) + 
-      HORIZONTAL_MOVE + (carinha.dir === 'right' ? HORIZONTAL_MOVE / 2 : 0),
+      HORIZONTAL_MOVE - (carinha.dir === 'right' ? HORIZONTAL_MOVE / 2 : 0),
     top:
       (-carinha.x * VERTICAL_MOVE + carinha.y * VERTICAL_MOVE) +
       (charCoord.x * VERTICAL_MOVE - charCoord.y * VERTICAL_MOVE)
-      - VERTICAL_MOVE - (carinha.dir === 'left' ? VERTICAL_MOVE / 2 : 0),
+      - VERTICAL_MOVE - VERTICAL_MOVE ,
   };
 };

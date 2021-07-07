@@ -1,27 +1,52 @@
 import map from '../assets/museu/map.png';
 import grid from '../assets/museu/grid.png';
 import character from '../assets/museu/character.png';
+import aButton from '../assets/museu/a.png';
+import escButton from '../assets/museu/esc.png';
+import arrowButton from '../assets/museu/arrow.png';
 import './museum.css';
 import { useState } from 'react';
 import { useArrowNavigation } from '../hooks/useArrowNavigation';
 import { useCallback } from 'react';
 import { Coordinate, getMapPosition, getCarinhaPosition } from '../utils/Positions';
-import carinhas from './carinhas';
+import { canMove, Move, isFacingCarinha, canMoveDown, canMoveLeft, canMoveRight, canMoveUp, getFacedCarinha } from '../utils/Movement';
+import carinhas, { Carinha } from './carinhas';
+import InfoBox from './infoBox';
+import { useKeyPressedOnce } from '../hooks/useKeyPressedOnce';
 
 const initialPosition = {
   x: 1,
   y: 13,
-  // x: 0,
-  // y: 0,
 };
 
 const Museum = () => {
   const [coord, setCoord] = useState<Coordinate>(initialPosition);
+  const [dir, setDir] = useState<Move>('up');
+  const [faced, setFaced] = useState<Carinha | undefined>(undefined);
 
-  const onUp = useCallback(() => setCoord(curr => ({ x: curr.x, y: curr.y - 1 })), []);
-  const onDown = useCallback(() => setCoord(curr => ({ x: curr.x, y: curr.y + 1 })), []);
-  const onRight = useCallback(() => setCoord(curr => ({ x: curr.x + 1, y: curr.y })), []);
-  const onLeft = useCallback(() => setCoord(curr => ({ x: curr.x - 1, y: curr.y })), []);
+  const onUp = useCallback(() => {
+    setCoord(curr => canMove('up', curr) ? ({ x: curr.x, y: curr.y - 1 }) : curr);
+    setDir('up');
+  }, []);
+
+  const onDown = useCallback(() => {
+    setCoord(curr => canMove('down', curr) ? ({ x: curr.x, y: curr.y + 1 }) : curr);
+    setDir('down');
+  }, []);
+
+  const onRight = useCallback(() => {
+    setCoord(curr => canMove('right', curr) ? ({ x: curr.x + 1, y: curr.y }) : curr);
+    setDir('right');
+  }, []);
+
+  const onLeft = useCallback(() => {
+    setCoord(curr => canMove('left', curr) ? ({ x: curr.x - 1, y: curr.y }) : curr);
+    setDir('left');
+  }, []);
+
+  const onSee = useCallback(() => setFaced(getFacedCarinha(dir, coord)), [coord, dir]);
+
+  const onUnsee = useCallback(() => setFaced(undefined), []);
 
   useArrowNavigation({
     onUp,
@@ -29,6 +54,10 @@ const Museum = () => {
     onRight,
     onLeft,
   });
+
+  useKeyPressedOnce('a', onSee);
+  useKeyPressedOnce('A', onSee);
+  useKeyPressedOnce('Escape', onUnsee)
 
   const pos = getMapPosition(coord);
 
@@ -72,6 +101,38 @@ const Museum = () => {
         className="character"
         src={character} 
       />
+
+      {faced ? (
+        <>
+          <InfoBox carinha={faced} />
+          <button className="leave-button" onClick={onUnsee}>
+            <img alt='leave' src={escButton} />
+          </button>
+        </>
+      ) : (
+        <>
+          <section className="move-buttons">
+            <button className="arrow-button up" onClick={onUp} disabled={!canMoveUp(coord)}>
+              <img alt='up' src={arrowButton} />
+            </button>
+            <div>
+              <button className="arrow-button left" onClick={onLeft} disabled={!canMoveLeft(coord)}>
+                <img alt='left' src={arrowButton} />
+              </button>
+              <button className="arrow-button down" onClick={onDown} disabled={!canMoveDown(coord)}>
+                <img alt='down' src={arrowButton} />
+              </button>
+              <button className="arrow-button right" onClick={onRight} disabled={!canMoveRight(coord)}>
+                <img alt='right' src={arrowButton} />
+              </button>
+            </div>
+          </section>
+
+          <button className="see-button" disabled={!isFacingCarinha(dir, coord)} onClick={onSee}>
+            <img alt='see' src={aButton} />
+          </button>
+        </>
+      )}
     </div>
   );
 }
