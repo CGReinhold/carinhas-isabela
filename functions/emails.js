@@ -10,10 +10,7 @@ const handler = async (event) => {
       
       
     await sheet.addRow({
-      referer: event.headers.referer,
-      country: event.multiValueHeaders['X-Country'].toString().replace(/"/g, ''),
-      agent: event.headers['user-agent'],
-      date: new Date().toISOString().replace('.', ':'),
+      email: JSON.stringify(event.body),
     })
 		
     return {
