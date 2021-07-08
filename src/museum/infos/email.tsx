@@ -3,10 +3,11 @@ import './email.css';
 
 const Email: React.FC = () => {
   const [email, setEmail] = useState<string>('');
+  const [sent, setSent] = useState<boolean>(false);
 
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    fetch('/.netlify/functions/email', {
+    fetch('/.netlify/functions/emails', {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
@@ -14,6 +15,7 @@ const Email: React.FC = () => {
       },
       body: JSON.stringify({ email }),
     });
+    setSent(true);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -27,6 +29,7 @@ const Email: React.FC = () => {
         <input placeholder='email' value={email} onChange={handleChange}/>
         <button type='submit'>Enviar</button>
       </div>
+      {sent && <span>Enviado!</span>}
     </form>
   );
 }
