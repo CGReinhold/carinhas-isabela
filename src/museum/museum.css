@@ -1,3 +1,7 @@
+* {
+  font-family: pixelated, monospace;
+}
+
 img {
   image-rendering: pixelated;
 }

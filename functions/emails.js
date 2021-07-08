@@ -10,7 +10,7 @@ const handler = async (event) => {
       
       
     await sheet.addRow({
-      email: JSON.stringify(event.body),
+      email: JSON.stringify(event.body.email),
     })
 		
     return {

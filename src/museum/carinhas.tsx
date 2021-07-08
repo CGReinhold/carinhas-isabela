@@ -1,10 +1,14 @@
 import falsidade from '../assets/museu/falsidade.png';
 import frieza from '../assets/museu/frieza.png';
 import histeria from '../assets/museu/histeria.png';
+import histeriaBig from '../assets/museu/histeriaBig.png';
 import ilusao from '../assets/museu/ilusao.png';
 import indiferenca from '../assets/museu/indiferenca.png';
 import inocencia from '../assets/museu/inocencia.png';
 import surpresa from '../assets/museu/surpresa.png';
+import carinho from '../assets/museu/carinho.png';
+import complexidade from '../assets/museu/complexidade.png';
+import artificialismo from '../assets/museu/artificialismo.png';
 
 import credits from '../assets/museu/credits.png';
 import sign from '../assets/museu/sign.png';
@@ -46,7 +50,7 @@ const carinhas: ICarinha[] = [
     y: 5,
     src: histeria,
     dir: 'right',
-    description: <Carinha name='Histeria' />,
+    description: <Carinha name='Histeria' image={histeriaBig} />,
   },
   {
     key: 'ilusao',
@@ -79,6 +83,30 @@ const carinhas: ICarinha[] = [
     src: surpresa,
     dir: 'left',
     description: <Carinha name='Surpresa' />,
+  },
+  {
+    key: 'carinho',
+    x: 8,
+    y: 5,
+    src: carinho,
+    dir: 'right',
+    description: <Carinha name='Carinho' />,
+  },
+  {
+    key: 'complexidade',
+    x: 10,
+    y: 5,
+    src: complexidade,
+    dir: 'right',
+    description: <Carinha name='Complexidade' />,
+  },
+  {
+    key: 'artificialismo',
+    x: 11,
+    y: 14,
+    src: artificialismo,
+    dir: 'left',
+    description: <Carinha name='Artificialismo' />,
   },
 
 
