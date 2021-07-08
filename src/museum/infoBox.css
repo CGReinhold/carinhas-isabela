@@ -1,6 +1,6 @@
 .info-box {
   width: 50%;
-  height: 50%;
+  min-height: 50%;
 
   border: 5px solid #A1A1A1;
   background-color: #1A1A1A;
@@ -17,4 +17,8 @@
 
   color: #A1A1A1;
   font-size: 32px;
+}
+
+.info-box p {
+  margin: 16px 0;
 }

@@ -7,25 +7,30 @@ import inocencia from '../assets/museu/inocencia.png';
 import surpresa from '../assets/museu/surpresa.png';
 
 import credits from '../assets/museu/credits.png';
+import sign from '../assets/museu/sign.png';
 import { ReactNode } from 'react';
+import News from './infos/news';
+import Credits from './infos/credits';
+import Carinha from './infos/carinha';
 
-export interface Carinha {
+export interface ICarinha {
   key: string;
   x: number;
   y: number;
-  src: string;
+  src?: string;
   dir: 'right' | 'left';
+  isOnFloor?: boolean;
   description: ReactNode;
 }
 
-const carinhas: Carinha[] = [
+const carinhas: ICarinha[] = [
   {
     key: 'falsidade',
     x: 4,
     y: 11,
     src: falsidade,
     dir: 'left',
-    description: 'Falsidade',
+    description: <Carinha name='Falsidade' />,
   },
   {
     key: 'frieza',
@@ -33,7 +38,7 @@ const carinhas: Carinha[] = [
     y: 5,
     src: frieza,
     dir: 'right',
-    description: 'Frieza',
+    description: <Carinha name='Frieza' />,
   },
   {
     key: 'histeria',
@@ -41,7 +46,7 @@ const carinhas: Carinha[] = [
     y: 5,
     src: histeria,
     dir: 'right',
-    description: 'Histeria',
+    description: <Carinha name='Histeria' />,
   },
   {
     key: 'ilusao',
@@ -49,7 +54,7 @@ const carinhas: Carinha[] = [
     y: 9,
     src: ilusao,
     dir: 'left',
-    description: 'Ilusão',
+    description: <Carinha name='Ilusão' />,
   },
   {
     key: 'indiferenca',
@@ -57,7 +62,7 @@ const carinhas: Carinha[] = [
     y: 7,
     src: indiferenca,
     dir: 'left',
-    description: 'Indiferença',
+    description: <Carinha name='Indiferença' />,
   },
   {
     key: 'inocencia',
@@ -65,7 +70,7 @@ const carinhas: Carinha[] = [
     y: 5,
     src: inocencia,
     dir: 'right',
-    description: 'Inocência',
+    description: <Carinha name='Inocência' />,
   },
   {
     key: 'surpresa',
@@ -73,7 +78,7 @@ const carinhas: Carinha[] = [
     y: 13,
     src: surpresa,
     dir: 'left',
-    description: 'Surpresa',
+    description: <Carinha name='Surpresa' />,
   },
 
 
@@ -83,12 +88,25 @@ const carinhas: Carinha[] = [
     y: 18,
     src: credits,
     dir: 'left',
-    description: (
-      <div>
-        <p>Carinhas por: Isabela Reinhold</p>
-        <p>Museu por: Cleyson Reinhold</p>
-      </div>
-    ),
+    description: <Credits />,
+  },
+
+  {
+    key: 'novidades',
+    x: 31,
+    y: 3,
+    src: sign,
+    dir: 'right',
+    isOnFloor: true,
+    description: <News />,
+  },
+  {
+    key: 'novidades 2',
+    x: 32,
+    y: 3,
+    dir: 'right',
+    isOnFloor: true,
+    description: <News />,
   },
 ];
 

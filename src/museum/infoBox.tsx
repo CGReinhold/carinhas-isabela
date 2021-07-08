@@ -1,8 +1,8 @@
 import './infoBox.css';
-import { Carinha } from './carinhas';
+import { ICarinha } from './carinhas';
 
 interface InfoBoxProps {
-  carinha: Carinha;
+  carinha: ICarinha;
 }
 
 const InfoBox: React.FC<InfoBoxProps> = ({ carinha }) => {

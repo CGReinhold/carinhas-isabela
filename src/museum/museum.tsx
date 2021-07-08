@@ -12,7 +12,7 @@ import { useArrowNavigation } from '../hooks/useArrowNavigation';
 import { useCallback } from 'react';
 import { getMapPosition, getCarinhaPosition, getBenchPosition, isBehindWall } from '../utils/Positions';
 import { canMove, canMoveDown, canMoveLeft, canMoveRight, canMoveUp, isFacingCarinha, getFacedCarinha } from '../utils/Movement';
-import carinhas, { Carinha } from './carinhas';
+import carinhas, { ICarinha } from './carinhas';
 import benches from './benches';
 import InfoBox from './infoBox';
 import { useKeyPressedOnce } from '../hooks/useKeyPressedOnce';
@@ -26,7 +26,7 @@ const initialPosition = {
 const Museum = () => {
   const [coord, setCoord] = useState<Coordinate>(initialPosition);
   const [dir, setDir] = useState<Move>('up');
-  const [faced, setFaced] = useState<Carinha | undefined>(undefined);
+  const [faced, setFaced] = useState<ICarinha | undefined>(undefined);
 
   const onUp = useCallback(() => {
     if (!faced) {
@@ -119,6 +119,7 @@ const Museum = () => {
         }}
       />
       {carinhas.map(carinha => {
+        if (!carinha.src) return null;
         const posC = getCarinhaPosition(coord, carinha);
         return (
           <img

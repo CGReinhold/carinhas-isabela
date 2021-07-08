@@ -1,7 +1,5 @@
-1. Adicionar escada para futuras instalações;
-2. Adicionar informação para as carinhas existentes;
+1. Adicionar informação para as carinhas existentes;
+2. Adicionar campo para colocar email para saber de novas atualizações;
 3. Criar uma animação para o boneco andando;
-4. Adicionar campo para colocar email para saber de novas atualizações
-5. Colocar analytics
-6. Adicionar novas carinhas;
-7. Adicionar parte interativa;
+4. Adicionar novas carinhas;
+5. Adicionar parte interativa;

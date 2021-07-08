@@ -1,5 +1,5 @@
 import map from '../museum/museumMap';
-import carinhas, { Carinha } from '../museum/carinhas';
+import carinhas, { ICarinha } from '../museum/carinhas';
 import { Coordinate, Move } from "../model";
 
 const allowedTiles = [0, 2];
@@ -41,7 +41,7 @@ export const isFacingCarinha = (dir: Move, coord: Coordinate): boolean => {
   return false;
 };
 
-export const getFacedCarinha = (dir: Move, coord: Coordinate): Carinha | undefined => {
+export const getFacedCarinha = (dir: Move, coord: Coordinate): ICarinha | undefined => {
   if (dir === 'up') return carinhas.find(c => c.x === coord.x && c.y === coord.y - 1);
   if (dir === 'down') return carinhas.find(c => c.x === coord.x && c.y === coord.y + 1);
   if (dir === 'left') return carinhas.find(c => c.x === coord.x - 1 && c.y === coord.y);

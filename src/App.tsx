@@ -1,4 +1,4 @@
-import {
+    import {
   BrowserRouter as Router,
   Switch,
   Route,
@@ -17,10 +17,12 @@ function App() {
     <Router>
       <Switch>
         <Route path="/museum">
+          <img alt='analytics' src="/.netlify/functions/analytics" referrerPolicy="origin-when-cross-origin" style={{ height: 1, width: 1, position: 'absolute' }} />
           <Museum />
         </Route>
         <Route path="/">
           <div className="app">
+            <img alt='analytics' src="/.netlify/functions/analytics" referrerPolicy="origin-when-cross-origin" style={{ height: 1, width: 1, position: 'absolute' }} />
             <Header />
             <HowAreYou />
             <WhoAreWe />

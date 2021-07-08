@@ -1,6 +1,6 @@
 import map from '../museum/museumMap';
 import { Coordinate, Position } from '../model';
-import { Carinha } from '../museum/carinhas';
+import { ICarinha } from '../museum/carinhas';
 import { Bench } from '../museum/benches';
 
 const offset = {
@@ -18,7 +18,7 @@ export const getMapPosition = (coord: Coordinate): Position => {
   };
 };
 
-export const getCarinhaPosition = (charCoord: Coordinate, carinha: Carinha): Position => {
+export const getCarinhaPosition = (charCoord: Coordinate, carinha: ICarinha): Position => {
   return {
     left:
       (-carinha.x * HORIZONTAL_MOVE - carinha.y * HORIZONTAL_MOVE) +
@@ -27,7 +27,7 @@ export const getCarinhaPosition = (charCoord: Coordinate, carinha: Carinha): Pos
     top:
       (-carinha.x * VERTICAL_MOVE + carinha.y * VERTICAL_MOVE) +
       (charCoord.x * VERTICAL_MOVE - charCoord.y * VERTICAL_MOVE)
-      - VERTICAL_MOVE - VERTICAL_MOVE ,
+      - VERTICAL_MOVE - (carinha.isOnFloor ? 0 : VERTICAL_MOVE),
   };
 };
 
