@@ -2,7 +2,7 @@ import map from '../assets/museu/map.png';
 import bench from '../assets/museu/bench.png';
 import wallCorners from '../assets/museu/wallCorners.png';
 import grid from '../assets/museu/grid.png';
-import character from '../assets/museu/character.png';
+import character from '../assets/museu/sprites.png';
 import aButton from '../assets/museu/a.png';
 import escButton from '../assets/museu/esc.png';
 import arrowButton from '../assets/museu/arrow.png';
@@ -11,7 +11,7 @@ import { useState } from 'react';
 import { useArrowNavigation } from '../hooks/useArrowNavigation';
 import { useCallback } from 'react';
 import { getMapPosition, getCarinhaPosition, getBenchPosition, isBehindWall } from '../utils/Positions';
-import { canMove, canMoveDown, canMoveLeft, canMoveRight, canMoveUp, isFacingCarinha, getFacedCarinha } from '../utils/Movement';
+import { canMove, canMoveDown, canMoveLeft, canMoveRight, canMoveUp, isFacingCarinha, isNextToCarinha, getFacedCarinha } from '../utils/Movement';
 import carinhas, { ICarinha } from './carinhas';
 import benches from './benches';
 import InfoBox from './infoBox';
@@ -20,13 +20,15 @@ import { Coordinate, Move } from '../model';
 
 const initialPosition = {
   x: 1,
-  y: 13,
+  y: 11,
 };
 
 const Museum = () => {
   const [coord, setCoord] = useState<Coordinate>(initialPosition);
   const [dir, setDir] = useState<Move>('up');
-  const [faced, setFaced] = useState<ICarinha | undefined>(undefined);
+  const [faced, setFaced] = useState<ICarinha | undefined>(carinhas.find(c => c.key === 'intro'));
+  const facesCarinha = isNextToCarinha(coord);
+  const charClass = `character ${dir}`;
 
   const onUp = useCallback(() => {
     if (!faced) {
@@ -85,13 +87,7 @@ const Museum = () => {
         }}
       />
 
-      {isBehindWall(coord) && (
-        <img
-          alt="you"
-          className="character"
-          src={character} 
-        />
-      )}
+      {isBehindWall(coord) && <div className={charClass} />}
 
       {benches.map(b => {
         const posC = getBenchPosition(coord, b);
@@ -134,13 +130,7 @@ const Museum = () => {
           />
         );
       })}
-      {!isBehindWall(coord) && (
-        <img
-          alt="you"
-          className="character"
-          src={character} 
-        />
-      )}
+      {!isBehindWall(coord) && <div className={charClass} />}
 
       <img
         alt="cantos"
@@ -162,7 +152,7 @@ const Museum = () => {
       ) : (
         <>
           <section className="move-buttons">
-            <button className="arrow-button up" onClick={onUp} disabled={!canMoveUp(coord)}>
+            <button className="arrow-button up" onClick={onUp} disabled={!canMoveUp(coord) && !facesCarinha}>
               <img alt='up' src={arrowButton} />
             </button>
             <div>
@@ -172,7 +162,7 @@ const Museum = () => {
               <button className="arrow-button down" onClick={onDown} disabled={!canMoveDown(coord)}>
                 <img alt='down' src={arrowButton} />
               </button>
-              <button className="arrow-button right" onClick={onRight} disabled={!canMoveRight(coord)}>
+              <button className="arrow-button right" onClick={onRight} disabled={!canMoveRight(coord) && !facesCarinha}>
                 <img alt='right' src={arrowButton} />
               </button>
             </div>

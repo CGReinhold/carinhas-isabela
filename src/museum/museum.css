@@ -2,7 +2,7 @@
   font-family: pixelated, monospace;
 }
 
-img {
+.museu img {
   image-rendering: pixelated;
 }
 
@@ -20,10 +20,32 @@ img {
 }
 
 .character {
-  width: 100px;
   position: absolute;
   top: calc(50% - 50px);
   left: calc(50% - 50px);
+  background-image: url('../assets/museu/sprites.png');
+  background-repeat: no-repeat;
+}
+
+.character.up {
+  width: 100px;
+  height: 100px;
+  background-position: 0 -100px;
+}
+.character.down {
+  width: 100px;
+  height: 100px;
+  background-position: -100px 0;
+}
+.character.right {
+  width: 100px;
+  height: 100px;
+  background-position: -100px -100px;
+}
+.character.left {
+  width: 100px;
+  height: 100px;
+  background-position: 0 0;
 }
 
 .carinha {
@@ -77,18 +99,18 @@ img {
   left: 24px;
 }
 
-button {
+.museu button {
   border: none;
   background-color: transparent;
   height: 64px;
   cursor: pointer;
 }
 
-button:disabled {
+.museu button:disabled {
   opacity: 0.2;
   pointer-events: none;
 }
 
-button img {
+.museu button img {
   height: 100%;
 }

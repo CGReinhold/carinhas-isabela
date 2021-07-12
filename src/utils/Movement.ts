@@ -35,10 +35,12 @@ export const canMove = (move: Move, coord: Coordinate): boolean => {
 
 export const isFacingCarinha = (dir: Move, coord: Coordinate): boolean => {
   if (dir === 'up') return carinhas.some(c => c.x === coord.x && c.y === coord.y - 1);
-  if (dir === 'down') return carinhas.some(c => c.x === coord.x && c.y === coord.y + 1);
-  if (dir === 'left') return carinhas.some(c => c.x === coord.x - 1 && c.y === coord.y);
   if (dir === 'right') return carinhas.some(c => c.x === coord.x + 1 && c.y === coord.y);
   return false;
+};
+
+export const isNextToCarinha = (coord: Coordinate): boolean => {
+  return carinhas.some(c => (c.x === coord.x && c.y === coord.y - 1) || (c.x === coord.x + 1 && c.y === coord.y));
 };
 
 export const getFacedCarinha = (dir: Move, coord: Coordinate): ICarinha | undefined => {

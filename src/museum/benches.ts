@@ -47,7 +47,7 @@ const benches: Bench[] = [
   {
     key: '7',
     x: 19,
-    y: 12,
+    y: 14,
     dir: 'right',
   },
   {

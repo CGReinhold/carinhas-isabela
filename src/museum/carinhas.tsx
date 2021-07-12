@@ -1,3 +1,11 @@
+import artificialismo from '../assets/museu/artificialismo.png';
+import calma from '../assets/museu/calma.png';
+import crenca from '../assets/museu/crenca.png';
+import descrenca from '../assets/museu/descrenca.png';
+import despreocupacao from '../assets/museu/despreocupacao.png';
+import duvidas from '../assets/museu/duvidas.png';
+import carinho from '../assets/museu/carinho.png';
+import complexidade from '../assets/museu/complexidade.png';
 import falsidade from '../assets/museu/falsidade.png';
 import frieza from '../assets/museu/frieza.png';
 import histeria from '../assets/museu/histeria.png';
@@ -5,17 +13,25 @@ import histeriaBig from '../assets/museu/histeriaBig.png';
 import ilusao from '../assets/museu/ilusao.png';
 import indiferenca from '../assets/museu/indiferenca.png';
 import inocencia from '../assets/museu/inocencia.png';
+import miseria from '../assets/museu/miseria.png';
+import ocultacao from '../assets/museu/ocultacao.png';
+import ordinariedade from '../assets/museu/ordinariedade.png';
+import perfeicao from '../assets/museu/perfeicao.png';
+import plenitude from '../assets/museu/plenitude.png';
+import reflexao from '../assets/museu/reflexao.png';
 import surpresa from '../assets/museu/surpresa.png';
-import carinho from '../assets/museu/carinho.png';
-import complexidade from '../assets/museu/complexidade.png';
-import artificialismo from '../assets/museu/artificialismo.png';
+import tedio from '../assets/museu/tedio.png';
+import tolice from '../assets/museu/tolice.png';
+import tranquilidade from '../assets/museu/tranquilidade.png';
 
 import credits from '../assets/museu/credits.png';
+import intro from '../assets/museu/intro.png';
 import sign from '../assets/museu/sign.png';
 import { ReactNode } from 'react';
 import News from './infos/news';
 import Credits from './infos/credits';
 import Carinha from './infos/carinha';
+import Intro from './infos/intro';
 
 export interface ICarinha {
   key: string;
@@ -108,6 +124,120 @@ const carinhas: ICarinha[] = [
     dir: 'left',
     description: <Carinha name='Artificialismo' />,
   },
+  {
+    key: 'duvidas',
+    x: 7,
+    y: 12,
+    src: duvidas,
+    dir: 'right',
+    description: <Carinha name='Dúvidas' />,
+  },
+  {
+    key: 'calma',
+    x: 11,
+    y: 16,
+    src: calma,
+    dir: 'left',
+    description: <Carinha name='Calma' />,
+  },
+  {
+    key: 'crenca',
+    x: 11,
+    y: 19,
+    src: crenca,
+    dir: 'left',
+    description: <Carinha name='Crença' />,
+  },
+  {
+    key: 'descrenca',
+    x: 21,
+    y: 19,
+    src: descrenca,
+    dir: 'left',
+    description: <Carinha name='Descrença' />,
+  },
+  {
+    key: 'miseria',
+    x: 21,
+    y: 17,
+    src: miseria,
+    dir: 'left',
+    description: <Carinha name='Miséria' />,
+  },
+  {
+    key: 'despreocupacao',
+    x: 19,
+    y: 7,
+    src: despreocupacao,
+    dir: 'right',
+    description: <Carinha name='Despreocupação' />,
+  },
+  {
+    key: 'ocultacao',
+    x: 21,
+    y: 13,
+    src: ocultacao,
+    dir: 'left',
+    description: <Carinha name='Ocultação' />,
+  },
+  {
+    key: 'ordinariedade',
+    x: 21,
+    y: 11,
+    src: ordinariedade,
+    dir: 'left',
+    description: <Carinha name='Ordinariedade' />,
+  },
+  {
+    key: 'perfeicao',
+    x: 21,
+    y: 9,
+    src: perfeicao,
+    dir: 'left',
+    description: <Carinha name='Perfeição' />,
+  },
+  {
+    key: 'plenitude',
+    x: 26,
+    y: 16,
+    src: plenitude,
+    dir: 'left',
+    description: <Carinha name='Plenitude' />,
+  },
+  {
+    key: 'reflexao',
+    x: 26,
+    y: 14,
+    src: reflexao,
+    dir: 'left',
+    description: <Carinha name='Reflexão' />,
+  },
+  {
+    key: 'tedio',
+    x: 26,
+    y: 12,
+    src: tedio,
+    dir: 'left',
+    description: <Carinha name='Tédio' />,
+  },
+  {
+    key: 'tolice',
+    x: 26,
+    y: 19,
+    src: tolice,
+    dir: 'left',
+    description: <Carinha name='Tolice' />,
+  },
+
+
+  {
+    key: 'tranquilidade',
+    x: 16,
+    y: 6,
+    src: tranquilidade,
+    dir: 'left',
+    description: <Carinha name='Tranquilidade' />,
+  },
 
 
   {
@@ -117,6 +247,14 @@ const carinhas: ICarinha[] = [
     src: credits,
     dir: 'left',
     description: <Credits />,
+  },
+  {
+    key: 'intro',
+    x: 1,
+    y: 10,
+    src: intro,
+    dir: 'right',
+    description: <Intro />,
   },
 
   {
