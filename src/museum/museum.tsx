@@ -2,7 +2,6 @@ import map from '../assets/museu/map.png';
 import bench from '../assets/museu/bench.png';
 import wallCorners from '../assets/museu/wallCorners.png';
 import grid from '../assets/museu/grid.png';
-import character from '../assets/museu/sprites.png';
 import aButton from '../assets/museu/a.png';
 import escButton from '../assets/museu/esc.png';
 import arrowButton from '../assets/museu/arrow.png';
