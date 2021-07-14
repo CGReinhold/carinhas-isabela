@@ -7,7 +7,7 @@ interface InfoBoxProps {
 
 const InfoBox: React.FC<InfoBoxProps> = ({ carinha }) => {
   return (
-    <div className="info-box">
+    <div className="info-box" key={carinha.key}>
       {carinha.description}
     </div>
   );

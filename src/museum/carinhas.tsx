@@ -1,11 +1,15 @@
 import artificialismo from '../assets/museu/artificialismo.png';
 import calma from '../assets/museu/calma.png';
+import carinho from '../assets/museu/carinho.png';
 import crenca from '../assets/museu/crenca.png';
+import complexidade from '../assets/museu/complexidade.png';
+import criatividade from '../assets/museu/criatividade.png';
 import descrenca from '../assets/museu/descrenca.png';
 import despreocupacao from '../assets/museu/despreocupacao.png';
+import devaneio from '../assets/museu/devaneio.png';
+import diversao from '../assets/museu/diversao.png';
 import duvidas from '../assets/museu/duvidas.png';
-import carinho from '../assets/museu/carinho.png';
-import complexidade from '../assets/museu/complexidade.png';
+import euforia from '../assets/museu/euforia.png';
 import falsidade from '../assets/museu/falsidade.png';
 import frieza from '../assets/museu/frieza.png';
 import histeria from '../assets/museu/histeria.png';
@@ -13,12 +17,17 @@ import histeriaBig from '../assets/museu/histeriaBig.png';
 import ilusao from '../assets/museu/ilusao.png';
 import indiferenca from '../assets/museu/indiferenca.png';
 import inocencia from '../assets/museu/inocencia.png';
+import leveza from '../assets/museu/leveza.png';
 import miseria from '../assets/museu/miseria.png';
+import mudanca from '../assets/museu/mudanca.png';
 import ocultacao from '../assets/museu/ocultacao.png';
 import ordinariedade from '../assets/museu/ordinariedade.png';
+import paranoia from '../assets/museu/paranoia.png';
+import pavor from '../assets/museu/pavor.png';
 import perfeicao from '../assets/museu/perfeicao.png';
 import plenitude from '../assets/museu/plenitude.png';
 import reflexao from '../assets/museu/reflexao.png';
+import sossego from '../assets/museu/sossego.png';
 import surpresa from '../assets/museu/surpresa.png';
 import tedio from '../assets/museu/tedio.png';
 import tolice from '../assets/museu/tolice.png';
@@ -26,12 +35,15 @@ import tranquilidade from '../assets/museu/tranquilidade.png';
 
 import credits from '../assets/museu/credits.png';
 import intro from '../assets/museu/intro.png';
+import painting from '../assets/museu/painting.png';
 import sign from '../assets/museu/sign.png';
 import { ReactNode } from 'react';
 import News from './infos/news';
 import Credits from './infos/credits';
 import Carinha from './infos/carinha';
 import Intro from './infos/intro';
+import Interactive from './infos/interactive';
+import Custom from './infos/custom';
 
 export interface ICarinha {
   key: string;
@@ -228,8 +240,6 @@ const carinhas: ICarinha[] = [
     dir: 'left',
     description: <Carinha name='Tolice' />,
   },
-
-
   {
     key: 'tranquilidade',
     x: 16,
@@ -237,6 +247,80 @@ const carinhas: ICarinha[] = [
     src: tranquilidade,
     dir: 'left',
     description: <Carinha name='Tranquilidade' />,
+  },
+  {
+    key: 'diversao',
+    x: 14,
+    y: 5,
+    src: diversao,
+    dir: 'right',
+    description: <Carinha name='Diversão' />,
+  },
+  {
+    key: 'euforia',
+    x: 17,
+    y: 7,
+    src: euforia,
+    dir: 'right',
+    description: <Carinha name='Euforia' />,
+  },
+  {
+    key: 'criatividade',
+    x: 33,
+    y: 19,
+    src: criatividade,
+    dir: 'left',
+    description: <Carinha name='Criatividade' />,
+  },
+  {
+    key: 'devaneio',
+    x: 33,
+    y: 17,
+    src: devaneio,
+    dir: 'left',
+    description: <Carinha name='Devaneio' />,
+  },
+  {
+    key: 'leveza',
+    x: 33,
+    y: 15,
+    src: leveza,
+    dir: 'left',
+    description: <Carinha name='Leveza' />,
+  },
+  {
+    key: 'paranoia',
+    x: 33,
+    y: 13,
+    src: paranoia,
+    dir: 'left',
+    description: <Carinha name='Paranoia' />,
+  },
+  {
+    key: 'sossego',
+    x: 33,
+    y: 11,
+    src: sossego,
+    dir: 'left',
+    description: <Carinha name='Sossego' />,
+  },
+
+
+  {
+    key: 'mudanca',
+    x: 24,
+    y: 7,
+    src: mudanca,
+    dir: 'right',
+    description: <Carinha name='Mudança' />,
+  },
+  {
+    key: 'pavor',
+    x: 26,
+    y: 7,
+    src: pavor,
+    dir: 'right',
+    description: <Carinha name='Pavor' />,
   },
 
 
@@ -273,6 +357,79 @@ const carinhas: ICarinha[] = [
     dir: 'right',
     isOnFloor: true,
     description: <News />,
+  },
+
+  {
+    key: 'interactive-intro',
+    x: 19,
+    y: 0,
+    src: intro,
+    dir: 'right',
+    description: <Interactive />,
+  },
+  {
+    key: 'interactive-1',
+    x: 16,
+    y: 0,
+    src: painting,
+    dir: 'right',
+    description: <Custom id='interactive-1' key={'interactive-1'} />,
+  },
+  {
+    key: 'interactive-2',
+    x: 14,
+    y: 0,
+    src: painting,
+    dir: 'right',
+    description: <Custom id='interactive-2' key={'interactive-2'} />,
+  },
+  {
+    key: 'interactive-3',
+    x: 12,
+    y: 0,
+    src: painting,
+    dir: 'right',
+    description: <Custom id='interactive-3' key={'interactive-3'} />,
+  },
+  {
+    key: 'interactive-4',
+    x: 10,
+    y: 0,
+    src: painting,
+    dir: 'right',
+    description: <Custom id='interactive-4' key={'interactive-4'} />,
+  },
+  {
+    key: 'interactive-5',
+    x: 8,
+    y: 0,
+    src: painting,
+    dir: 'right',
+    description: <Custom id='interactive-5' key={'interactive-5'} />,
+  },
+  {
+    key: 'interactive-6',
+    x: 6,
+    y: 0,
+    src: painting,
+    dir: 'right',
+    description: <Custom id='interactive-6' key={'interactive-6'} />,
+  },
+  {
+    key: 'interactive-7',
+    x: 4,
+    y: 0,
+    src: painting,
+    dir: 'right',
+    description: <Custom id='interactive-7' key={'interactive-7'} />,
+  },
+  {
+    key: 'interactive-8',
+    x: 2,
+    y: 0,
+    src: painting,
+    dir: 'right',
+    description: <Custom id='interactive-8' key={'interactive-8'} />,
   },
 ];
 
