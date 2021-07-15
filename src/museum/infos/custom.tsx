@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { useCallback } from 'react';
 import { useEffect } from 'react';
 import { useState } from 'react';
 import './custom.css';
@@ -16,10 +17,47 @@ const getInitialGrid  = () => [...INITIAL_GRID.map(row => [...row])];
 const Custom: React.VFC<CustomProps> = ({ id }) => {
   const [color, setColor] = useState<string>('#000000');
   const [grid, setGrid] = useState<string[][]>(getInitialGrid());
+  const gridRef = useRef<string[][]>();
+
+  useEffect(() => {
+    gridRef.current = grid;
+  }, [grid]);
+  
+  const fetchGrid = useCallback(async () => {
+    const result = await fetch('/.netlify/functions/get-interactive', {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ id }),
+    });
+
+    const data = await result.json();
+
+    console.log('DATA', data);
+  }, [id]);
 
   useEffect(() => {
     setGrid(getInitialGrid());
-  }, [id])
+  }, [id]);
+
+  useEffect(() => {
+    fetchGrid();
+
+    return () => {
+      if (gridRef.current) {
+        fetch('/.netlify/functions/save-interactive', {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ id, json: JSON.stringify(gridRef.current) }),
+        });
+      }
+    };
+  }, [fetchGrid, id]);
 
   return (
     <div>

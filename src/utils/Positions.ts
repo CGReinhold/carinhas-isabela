@@ -23,7 +23,8 @@ export const getCarinhaPosition = (charCoord: Coordinate, carinha: ICarinha): Po
     left:
       (-carinha.x * HORIZONTAL_MOVE - carinha.y * HORIZONTAL_MOVE) +
       (charCoord.x * HORIZONTAL_MOVE + charCoord.y * HORIZONTAL_MOVE) + 
-      HORIZONTAL_MOVE - (carinha.dir === 'right' ? HORIZONTAL_MOVE / 2 : 0),
+      HORIZONTAL_MOVE - (carinha.dir === 'right' ? HORIZONTAL_MOVE / 2 : 0) 
+      - (carinha.isOnFloor ? HORIZONTAL_MOVE / 2 : 0),
     top:
       (-carinha.x * VERTICAL_MOVE + carinha.y * VERTICAL_MOVE) +
       (charCoord.x * VERTICAL_MOVE - charCoord.y * VERTICAL_MOVE)
@@ -42,11 +43,15 @@ export const getBenchPosition = (charCoord: Coordinate, bench: Bench): Position 
   };
 };
 
-export const isBehindWall = (coord: Coordinate): boolean => {  
-  const bottom = map[coord.y + 1][coord.x];
-  const left = map[coord.y][coord.x - 1];
-  const bottomLeft = map[coord.y + 1][coord.x - 1];
-  const checks = [bottom, left, bottomLeft];
-
-  return checks.some(c => c === 1 || c === 2);
+export const isBehindWall = (coord: Coordinate): boolean => { 
+  try {
+    const bottom = map[coord.y + 1][coord.x];
+    const left = map[coord.y][coord.x - 1];
+    const bottomLeft = map[coord.y + 1][coord.x - 1];
+    const checks = [bottom, left, bottomLeft];
+  
+    return checks.some(c => c === 1 || c === 2);
+  } catch {
+    return false;
+  }
 };

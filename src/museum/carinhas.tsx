@@ -1,3 +1,6 @@
+import { ReactNode } from 'react';
+import { isMobile } from 'react-device-detect';
+
 import artificialismo from '../assets/museu/artificialismo.png';
 import calma from '../assets/museu/calma.png';
 import carinho from '../assets/museu/carinho.png';
@@ -37,13 +40,15 @@ import credits from '../assets/museu/credits.png';
 import intro from '../assets/museu/intro.png';
 import painting from '../assets/museu/painting.png';
 import sign from '../assets/museu/sign.png';
-import { ReactNode } from 'react';
+import warning from '../assets/museu/warning.png';
+
 import News from './infos/news';
 import Credits from './infos/credits';
 import Carinha from './infos/carinha';
 import Intro from './infos/intro';
 import Interactive from './infos/interactive';
 import Custom from './infos/custom';
+import Blocked from './infos/blocked';
 
 export interface ICarinha {
   key: string;
@@ -52,6 +57,7 @@ export interface ICarinha {
   src?: string;
   dir: 'right' | 'left';
   isOnFloor?: boolean;
+  onlyDesktop?: boolean;
   description: ReactNode;
 }
 
@@ -432,6 +438,19 @@ const carinhas: ICarinha[] = [
     description: <Custom id='interactive-8' key={'interactive-8'} />,
   },
 ];
+
+if (isMobile) {
+  carinhas.push({
+    key: 'mobile-warning',
+    x: 20,
+    y: 3,
+    src: warning,
+    dir: 'left',
+    isOnFloor: true,
+    onlyDesktop: true,
+    description: <Blocked />,
+  });
+}
 
 export default carinhas;
 

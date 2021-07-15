@@ -1,4 +1,5 @@
-import { isMobile } from "react-device-detect";import './HowAreYou.css';
+import { isMobile } from 'react-device-detect';
+import './HowAreYou.css';
 import { carinhas } from '../constants/carinhas';
 
 function HowAreYou() {
