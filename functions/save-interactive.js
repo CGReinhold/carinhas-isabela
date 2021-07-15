@@ -9,7 +9,7 @@ const handler = async (event) => {
     const sheet = doc.sheetsByIndex[0]
       
     const obj = {
-      identify: JSON.stringify(event.body.id),
+      identify: JSON.stringify(event.body),
       data: JSON.stringify(event.body.json),
     };
       
