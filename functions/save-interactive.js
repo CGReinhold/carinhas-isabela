@@ -11,7 +11,7 @@ const handler = async (event) => {
       
     await sheet.addRow({
       id: event.body.id,
-      json: event.body.json,
+      json: 'test',
     })
 		
     return {
