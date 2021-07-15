@@ -9,15 +9,14 @@ const handler = async (event) => {
     const sheet = doc.sheetsByIndex[0]
       
     const obj = {
-      identify: JSON.stringify(event.body),
-      data: JSON.stringify(event.body.json),
+      data: JSON.stringify(event.body),
     };
       
     await sheet.addRow(obj)
 		
     return {
       statusCode: 200,
-      body: JSON.stringify({ message: `Success!`, data: obj })
+      body: JSON.stringify({ message: `Success!` })
     }
   } catch (error) {
     return { statusCode: 500, body: error.toString() }
