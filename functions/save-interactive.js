@@ -10,8 +10,8 @@ const handler = async (event) => {
       
       
     await sheet.addRow({
-      id: event.body.id,
-      json: 'test',
+      id: JSON.stringify(event.body.id),
+      json: JSON.stringify(event.body.json),
     })
 		
     return {
