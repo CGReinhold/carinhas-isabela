@@ -3,7 +3,7 @@ import carinhas, { ICarinha } from '../museum/carinhas';
 import { Coordinate, Move } from "../model";
 import { isMobile } from 'react-device-detect';
 
-const allowedTiles = [0, 2];
+const allowedTiles = [0, 2, 8];
 const blockedMobileTiles = [8];
 
 export const canMoveUp = (coord: Coordinate): boolean => {
