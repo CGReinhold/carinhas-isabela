@@ -38,6 +38,26 @@ const Custom: React.VFC<CustomProps> = ({ id }) => {
     console.log('DATA', data);
   }, [id]);
 
+  const save = useCallback(async () => {
+    console.log('WILL SAVE')
+    if (gridRef.current) {
+      console.log('WILL SAVE', gridRef.current)
+
+      const result = await fetch('/.netlify/functions/save-interactive', {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ id, json: JSON.stringify(gridRef.current) }),
+      });
+
+      const data = await result.json();
+
+      console.log('data', data)
+    }
+  }, [id]);
+
   useEffect(() => {
     setGrid(getInitialGrid());
   }, [id]);
@@ -46,18 +66,9 @@ const Custom: React.VFC<CustomProps> = ({ id }) => {
     fetchGrid();
 
     return () => {
-      if (gridRef.current) {
-        fetch('/.netlify/functions/save-interactive', {
-          method: 'POST',
-          headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ id, json: JSON.stringify(gridRef.current) }),
-        });
-      }
+      save();
     };
-  }, [fetchGrid, id]);
+  }, [fetchGrid, save]);
 
   return (
     <div>
