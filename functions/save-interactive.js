@@ -9,12 +9,12 @@ const handler = async (event) => {
     const sheet = doc.sheetsByIndex[0]
 
     console.log('1', JSON.parse(event.body))
-    console.log('2', JSON.stringify(event.body).index)
-    const index = Number(JSON.stringify(event.body).index);
+    console.log('2', JSON.parse(event.body).index)
+    const index = Number(JSON.parse(event.body).index);
 
     const rows = await sheet.getRows()
-    rows[index].identify = JSON.stringify(event.body).identify;
-    rows[index].data = JSON.stringify(event.body);
+    rows[index].identify = JSON.parse(event.body).identify;
+    rows[index].data = JSON.parse(event.body);
       
     await rows[index].save();
 		
