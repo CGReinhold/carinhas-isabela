@@ -8,12 +8,13 @@ const handler = async (event) => {
     await doc.loadInfo()
     const sheet = doc.sheetsByIndex[0]
       
-      
+    const index = Number(JSON.parse(event.body).index);
+
     const rows = await sheet.getRows();
 		
     return {
       statusCode: 200,
-      body: JSON.stringify({ message: `Success!`, data: JSON.stringify(rows) })
+      body: JSON.stringify({ message: `Success!`, data: rows[index].data })
     }
   } catch (error) {
     return { statusCode: 500, body: error.toString() }
