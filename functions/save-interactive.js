@@ -8,8 +8,8 @@ const handler = async (event) => {
     await doc.loadInfo()
     const sheet = doc.sheetsByIndex[0]
 
-    console.log('1', event.body)
-    console.log('2', JSON.stringify(event.body.index))
+    console.log('1', JSON.parse(event.body))
+    console.log('2', JSON.stringify(event.body).index)
     const index = Number(JSON.stringify(event.body.index));
       
     const obj = {
