@@ -10,22 +10,17 @@ const handler = async (event) => {
 
     console.log('1', JSON.parse(event.body))
     console.log('2', JSON.stringify(event.body).index)
-    const index = Number(JSON.stringify(event.body.index));
-      
-    const obj = {
-      identify: event.body['index'],
-      data: JSON.stringify(event.body),
-    };
+    const index = Number(JSON.stringify(event.body).index);
 
     const rows = await sheet.getRows()
-    rows[index].identify = event.body.id;
+    rows[index].identify = JSON.stringify(event.body).identify;
     rows[index].data = JSON.stringify(event.body);
       
     await rows[index].save();
 		
     return {
       statusCode: 200,
-      body: JSON.stringify({ message: `Success!`, data: obj })
+      body: JSON.stringify({ message: `Success!` })
     }
   } catch (error) {
     return { statusCode: 500, body: error.toString() }
