@@ -38,11 +38,8 @@ const Custom: React.VFC<CustomProps> = ({ id, index }) => {
 
     const data = await result.json();
 
-    console.log('data', data)
     if (data && data.data) {
-      console.log('data.data', data.data)
-      const parsed = JSON.parse(data.data);
-      console.log('json', parsed)
+      const parsed = JSON.parse(JSON.parse(data.data));
 
       setGrid(parsed.json);
     }
