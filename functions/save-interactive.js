@@ -7,16 +7,23 @@ const handler = async (event) => {
     await doc.useServiceAccountAuth(JSON.parse(google_json))
     await doc.loadInfo()
     const sheet = doc.sheetsByIndex[0]
+
+    const index = event.body['index'];
       
     const obj = {
+      identify: event.body['index'],
       data: JSON.stringify(event.body),
     };
+
+    const rows = await sheet.getRows()
+    rows[index].identify = event.body.id;
+    rows[index].data = JSON.stringify(event.body);
       
-    await sheet.addRow(obj)
+    await rows[index].save();
 		
     return {
       statusCode: 200,
-      body: JSON.stringify({ message: `Success!` })
+      body: JSON.stringify({ message: `Success!`, data: obj })
     }
   } catch (error) {
     return { statusCode: 500, body: error.toString() }

@@ -6,6 +6,7 @@ import './custom.css';
 
 interface CustomProps {
   id: string;
+  index: number;
 }
 
 const COLUMN_COUNT = 32;
@@ -14,7 +15,7 @@ const INITIAL_GRID = Array.from({ length: ROW_COUNT }).map(() => Array.from({ le
 
 const getInitialGrid  = () => [...INITIAL_GRID.map(row => [...row])];
 
-const Custom: React.VFC<CustomProps> = ({ id }) => {
+const Custom: React.VFC<CustomProps> = ({ id, index }) => {
   const [color, setColor] = useState<string>('#000000');
   const [grid, setGrid] = useState<string[][]>(getInitialGrid());
   const gridRef = useRef<string[][]>();
@@ -24,24 +25,24 @@ const Custom: React.VFC<CustomProps> = ({ id }) => {
   }, [grid]);
   
   const fetchGrid = useCallback(async () => {
+    console.log('WILL GET')
     const result = await fetch('/.netlify/functions/get-interactive', {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ id }),
+      body: JSON.stringify({ index }),
     });
 
     const data = await result.json();
 
-    console.log('DATA', data);
-  }, [id]);
+    console.log('GET DATA', data);
+  }, [index]);
 
   const save = useCallback(async () => {
-    console.log('WILL SAVE')
     if (gridRef.current) {
-      console.log('WILL SAVE', gridRef.current)
+      console.log('WILL SAVE')
 
       const result = await fetch('/.netlify/functions/save-interactive', {
         method: 'POST',
@@ -49,14 +50,14 @@ const Custom: React.VFC<CustomProps> = ({ id }) => {
           'Accept': 'application/json',
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ id, json: JSON.stringify(gridRef.current) }),
+        body: JSON.stringify({ id, index, json: JSON.stringify(gridRef.current) }),
       });
 
       const data = await result.json();
 
-      console.log('data', data)
+      console.log('SAVED DATA', data)
     }
-  }, [id]);
+  }, [id, index]);
 
   useEffect(() => {
     setGrid(getInitialGrid());

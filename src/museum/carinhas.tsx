@@ -379,7 +379,7 @@ const carinhas: ICarinha[] = [
     y: 0,
     src: painting,
     dir: 'right',
-    description: <Custom id='interactive-1' key={'interactive-1'} />,
+    description: <Custom id='interactive-1' key={'interactive-1'} index={0} />,
   },
   {
     key: 'interactive-2',
@@ -387,7 +387,7 @@ const carinhas: ICarinha[] = [
     y: 0,
     src: painting,
     dir: 'right',
-    description: <Custom id='interactive-2' key={'interactive-2'} />,
+    description: <Custom id='interactive-2' key={'interactive-2'} index={1} />,
   },
   {
     key: 'interactive-3',
@@ -395,7 +395,7 @@ const carinhas: ICarinha[] = [
     y: 0,
     src: painting,
     dir: 'right',
-    description: <Custom id='interactive-3' key={'interactive-3'} />,
+    description: <Custom id='interactive-3' key={'interactive-3'} index={2} />,
   },
   {
     key: 'interactive-4',
@@ -403,7 +403,7 @@ const carinhas: ICarinha[] = [
     y: 0,
     src: painting,
     dir: 'right',
-    description: <Custom id='interactive-4' key={'interactive-4'} />,
+    description: <Custom id='interactive-4' key={'interactive-4'} index={3} />,
   },
   {
     key: 'interactive-5',
@@ -411,7 +411,7 @@ const carinhas: ICarinha[] = [
     y: 0,
     src: painting,
     dir: 'right',
-    description: <Custom id='interactive-5' key={'interactive-5'} />,
+    description: <Custom id='interactive-5' key={'interactive-5'} index={4} />,
   },
   {
     key: 'interactive-6',
@@ -419,7 +419,7 @@ const carinhas: ICarinha[] = [
     y: 0,
     src: painting,
     dir: 'right',
-    description: <Custom id='interactive-6' key={'interactive-6'} />,
+    description: <Custom id='interactive-6' key={'interactive-6'} index={5} />,
   },
   {
     key: 'interactive-7',
@@ -427,7 +427,7 @@ const carinhas: ICarinha[] = [
     y: 0,
     src: painting,
     dir: 'right',
-    description: <Custom id='interactive-7' key={'interactive-7'} />,
+    description: <Custom id='interactive-7' key={'interactive-7'} index={6} />,
   },
   {
     key: 'interactive-8',
@@ -435,7 +435,7 @@ const carinhas: ICarinha[] = [
     y: 0,
     src: painting,
     dir: 'right',
-    description: <Custom id='interactive-8' key={'interactive-8'} />,
+    description: <Custom id='interactive-8' key={'interactive-8'} index={7} />,
   },
 ];
 
