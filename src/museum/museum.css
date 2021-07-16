@@ -18,7 +18,7 @@
 .planta {
   width: 3600px;
   position: absolute;
-  transition: all 0.2s;
+  transition: all 0.1s;
 }
 
 .character {
@@ -53,13 +53,13 @@
 .carinha {
   width: 100px;
   position: absolute;
-  transition: all 0.2s;
+  transition: all 0.1s;
 }
 
 .bench {
   width: 400px;
   position: absolute;
-  transition: all 0.2s;
+  transition: all 0.1s;
 }
 
 .bench.rotate {
