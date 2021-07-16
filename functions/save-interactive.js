@@ -14,7 +14,7 @@ const handler = async (event) => {
 
     const rows = await sheet.getRows()
     rows[index].identify = JSON.parse(event.body).identify;
-    rows[index].data = JSON.parse(event.body);
+    rows[index].data = JSON.stringify(event.body);
       
     await rows[index].save();
 		
