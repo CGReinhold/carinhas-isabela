@@ -27,24 +27,28 @@ const Custom: React.VFC<CustomProps> = ({ id, index }) => {
   
   const fetchGrid = useCallback(async () => {
     setLoading(true);
-    const result = await fetch('/.netlify/functions/get-interactive', {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ index }),
-    });
+    try {
+      const result = await fetch('/.netlify/functions/get-interactive', {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ index }),
+      });
 
-    const data = await result.json();
+      const data = await result.json();
 
-    if (data && data.data) {
-      const parsed = JSON.parse(JSON.parse(data.data));
+      if (data && data.data) {
+        const parsed = JSON.parse(JSON.parse(data.data));
 
-      setGrid(parsed.json);
+        setGrid(parsed.json);
+      }
+
+      setLoading(false);
+    } catch {
+      setLoading(false);
     }
-
-    setLoading(false);
   }, [index]);
 
   const save = useCallback(async () => {
@@ -103,6 +107,7 @@ const Grid: React.VFC<{ grid: string[][]; onGridChange(grid: string[][]): void; 
   const renderColumns = (row: number) => {
     return Array.from({ length: COLUMN_COUNT }).map((_, column) => (
       <div
+        key={`${row}-${column}`}
         style={{ backgroundColor: grid[row][column] }}
         onMouseOver={(e) => over(e, row, column)}
         onClick={() => click(row, column)}
@@ -146,7 +151,7 @@ const Palette: React.VFC<{ selected: string; onColor(color: string): void}> = ({
   return (
     <div className='palette'>
       {colors.map(color => (
-        <Color color={color} onColor={onColor} selected={selected === color} />
+        <Color key={color} color={color} onColor={onColor} selected={selected === color} />
       ))}
     </div>
   )
