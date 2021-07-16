@@ -50,7 +50,7 @@ const Custom: React.VFC<CustomProps> = ({ id, index }) => {
           'Accept': 'application/json',
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ id, index, json: JSON.stringify(gridRef.current) }),
+        body: JSON.stringify({ id, index, json: gridRef.current }),
       });
 
       const data = await result.json();
