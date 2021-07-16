@@ -18,7 +18,7 @@ const getInitialGrid  = () => [...INITIAL_GRID.map(row => [...row])];
 const Custom: React.VFC<CustomProps> = ({ id, index }) => {
   const [color, setColor] = useState<string>('#000000');
   const [grid, setGrid] = useState<string[][]>(getInitialGrid());
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
   const gridRef = useRef<string[][]>();
 
   useEffect(() => {
@@ -38,9 +38,13 @@ const Custom: React.VFC<CustomProps> = ({ id, index }) => {
 
     const data = await result.json();
 
+    console.log('data', data)
     if (data && data.data) {
+      console.log('data.data', data.data)
       const { json } = JSON.parse(data.data);
-      setGrid(json);  
+      console.log('json', json)
+
+      setGrid(json);
     }
 
     setLoading(false);
