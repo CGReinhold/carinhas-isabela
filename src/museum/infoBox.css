@@ -26,3 +26,23 @@
 .info-box p {
   margin: 16px 0;
 }
+
+@media only screen and (max-width: 1000px) {
+  .info-box {
+    font-size: 28px;
+  }
+}
+
+
+@media only screen and (max-width: 800px) {
+  .info-box {
+    font-size: 24px;
+  }
+}
+
+
+@media only screen and (max-width: 600px) {
+  .info-box {
+    font-size: 20px;
+  }
+}

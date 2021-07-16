@@ -18,6 +18,7 @@ const getInitialGrid  = () => [...INITIAL_GRID.map(row => [...row])];
 const Custom: React.VFC<CustomProps> = ({ id, index }) => {
   const [color, setColor] = useState<string>('#000000');
   const [grid, setGrid] = useState<string[][]>(getInitialGrid());
+  const [loading, setLoading] = useState<boolean>(false);
   const gridRef = useRef<string[][]>();
 
   useEffect(() => {
@@ -25,7 +26,7 @@ const Custom: React.VFC<CustomProps> = ({ id, index }) => {
   }, [grid]);
   
   const fetchGrid = useCallback(async () => {
-    console.log('WILL GET')
+    setLoading(true);
     const result = await fetch('/.netlify/functions/get-interactive', {
       method: 'POST',
       headers: {
@@ -37,14 +38,17 @@ const Custom: React.VFC<CustomProps> = ({ id, index }) => {
 
     const data = await result.json();
 
-    console.log('GET DATA', data);
+    if (data && data.data) {
+      const { json } = JSON.parse(data.data);
+      setGrid(json);  
+    }
+
+    setLoading(false);
   }, [index]);
 
   const save = useCallback(async () => {
     if (gridRef.current) {
-      console.log('WILL SAVE')
-
-      const result = await fetch('/.netlify/functions/save-interactive', {
+      await fetch('/.netlify/functions/save-interactive', {
         method: 'POST',
         headers: {
           'Accept': 'application/json',
@@ -52,10 +56,6 @@ const Custom: React.VFC<CustomProps> = ({ id, index }) => {
         },
         body: JSON.stringify({ id, index, json: gridRef.current }),
       });
-
-      const data = await result.json();
-
-      console.log('SAVED DATA', data)
     }
   }, [id, index]);
 
@@ -75,8 +75,14 @@ const Custom: React.VFC<CustomProps> = ({ id, index }) => {
     <div>
       {id}
       <div className='paint-container'>
-        <Grid grid={grid} onGridChange={setGrid} color={color} />
-        <Palette onColor={setColor} selected={color} />
+        {loading ? (
+          <p>Carregando...</p>
+        ): (
+          <>
+            <Grid grid={grid} onGridChange={setGrid} color={color} />
+            <Palette onColor={setColor} selected={color} />
+          </>
+        )}
       </div>
     </div>
   );
