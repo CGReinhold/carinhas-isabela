@@ -1,0 +1,9 @@
+.bench {
+  width: 400px;
+  position: absolute;
+  transition: all 0.1s;
+}
+
+.bench.rotate {
+  transform: scaleX(-1);
+}

@@ -50,59 +50,6 @@
   background-position: 0 0;
 }
 
-.carinha {
-  width: 100px;
-  position: absolute;
-  transition: all 0.1s;
-}
-
-.bench {
-  width: 400px;
-  position: absolute;
-  transition: all 0.1s;
-}
-
-.bench.rotate {
-  transform: scaleX(-1);
-}
-
-.move-buttons {
-  position: absolute;
-  bottom: 24px;
-  left: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.move-buttons button {
-  padding: 2px;
-}
-
-.move-buttons button.left {
-  transform: rotate(-90deg);
-}
-
-.move-buttons button.down {
-  transform: rotate(180deg);
-}
-
-.move-buttons button.right {
-  transform: rotate(90deg);
-}
-
-.see-button {
-  position: absolute;
-  bottom: 24px;
-  right: 24px;
-}
-
-.leave-button {
-  position: absolute;
-  top: 24px;
-  left: 24px;
-}
-
 .museu button {
   border: none;
   background-color: transparent;

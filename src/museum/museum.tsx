@@ -1,21 +1,18 @@
 import map from '../assets/museu/map.png';
-import bench from '../assets/museu/bench.png';
 import wallCorners from '../assets/museu/wallCorners.png';
 import grid from '../assets/museu/grid.png';
-import aButton from '../assets/museu/a.png';
-import escButton from '../assets/museu/esc.png';
-import arrowButton from '../assets/museu/arrow.png';
 import './museum.css';
 import { useState } from 'react';
-import { useArrowNavigation } from '../hooks/useArrowNavigation';
 import { useCallback } from 'react';
-import { getMapPosition, getCarinhaPosition, getBenchPosition, isBehindWall } from '../utils/Positions';
-import { canMove, canMoveDown, canMoveLeft, canMoveRight, canMoveUp, isFacingCarinha, isNextToCarinha, getFacedCarinha } from '../utils/Movement';
+import { getMapPosition, isBehindWall } from '../utils/Positions';
+import { canMove, getFacedCarinha } from '../utils/Movement';
 import carinhas, { ICarinha } from './carinhas';
-import benches from './benches';
 import InfoBox from './infoBox';
-import { useKeyPressedOnce } from '../hooks/useKeyPressedOnce';
 import { Coordinate, Move } from '../model';
+import NavigationButtons from './buttons.tsx/navigation';
+import LeaveButton from './buttons.tsx/leave';
+import Benches from './components/benches';
+import Carinhas from './components/carinhas';
 
 const initialPosition = {
   x: 1,
@@ -26,7 +23,6 @@ const Museum = () => {
   const [coord, setCoord] = useState<Coordinate>(initialPosition);
   const [dir, setDir] = useState<Move>('up');
   const [faced, setFaced] = useState<ICarinha | undefined>(carinhas.find(c => c.key === 'intro'));
-  const facesCarinha = isNextToCarinha(coord);
   const charClass = `character ${dir}`;
 
   const onUp = useCallback(() => {
@@ -61,17 +57,6 @@ const Museum = () => {
 
   const onUnsee = useCallback(() => setFaced(undefined), []);
 
-  useArrowNavigation({
-    onUp,
-    onDown,
-    onRight,
-    onLeft,
-  });
-
-  useKeyPressedOnce('a', onSee);
-  useKeyPressedOnce('A', onSee);
-  useKeyPressedOnce('Escape', onUnsee)
-
   const pos = getMapPosition(coord);
 
   return (
@@ -88,22 +73,7 @@ const Museum = () => {
 
       {isBehindWall(coord) && <div className={charClass} />}
 
-      {benches.map(b => {
-        const posC = getBenchPosition(coord, b);
-        return (
-          <img
-            key={b.key}
-            alt={b.key}
-            className={'bench' + (b.dir === 'right' ? ' rotate' : '')}
-            src={bench}
-            style={{
-              top: `calc(50% + ${posC.top}px)`,
-              left: `calc(50% - ${posC.left}px)`,
-            }}
-          />
-        );
-      })}
-
+      <Benches coord={coord} />
       <img
         alt="museu"
         className="planta"
@@ -113,22 +83,8 @@ const Museum = () => {
           left: `calc(50% - ${pos.left}px)`,
         }}
       />
-      {carinhas.map(carinha => {
-        if (!carinha.src) return null;
-        const posC = getCarinhaPosition(coord, carinha);
-        return (
-          <img
-            key={carinha.key}
-            alt={carinha.key}
-            className="carinha"
-            src={carinha.src}
-            style={{
-              top: `calc(50% + ${posC.top}px)`,
-              left: `calc(50% - ${posC.left}px)`,
-            }}
-          />
-        );
-      })}
+      <Carinhas coord={coord} />
+
       {!isBehindWall(coord) && <div className={charClass} />}
 
       <img
@@ -144,33 +100,18 @@ const Museum = () => {
       {faced ? (
         <>
           <InfoBox carinha={faced} />
-          <button className="leave-button" onClick={onUnsee}>
-            <img alt='leave' src={escButton} />
-          </button>
+          <LeaveButton onUnsee={onUnsee} />
         </>
       ) : (
-        <>
-          <section className="move-buttons">
-            <button className="arrow-button up" onClick={onUp} disabled={!canMoveUp(coord) && !facesCarinha}>
-              <img alt='up' src={arrowButton} />
-            </button>
-            <div>
-              <button className="arrow-button left" onClick={onLeft} disabled={!canMoveLeft(coord)}>
-                <img alt='left' src={arrowButton} />
-              </button>
-              <button className="arrow-button down" onClick={onDown} disabled={!canMoveDown(coord)}>
-                <img alt='down' src={arrowButton} />
-              </button>
-              <button className="arrow-button right" onClick={onRight} disabled={!canMoveRight(coord) && !facesCarinha}>
-                <img alt='right' src={arrowButton} />
-              </button>
-            </div>
-          </section>
-
-          <button className="see-button" disabled={!isFacingCarinha(dir, coord)} onClick={onSee}>
-            <img alt='see' src={aButton} />
-          </button>
-        </>
+        <NavigationButtons
+          coord={coord}
+          dir={dir}
+          onUp={onUp}
+          onDown={onDown}
+          onRight={onRight}
+          onLeft={onLeft}
+          onSee={onSee}
+        />
       )}
     </div>
   );
