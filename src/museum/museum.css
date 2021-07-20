@@ -49,6 +49,34 @@
   height: 100px;
   background-position: 0 0;
 }
+.character.sit-up {
+  width: 100px;
+  height: 100px;
+  background-position: -200px -100px;
+  top: calc(50% - 65px);
+  left: calc(50% - 65px);
+}
+.character.sit-down {
+  width: 100px;
+  height: 100px;
+  background-position: -300px 0;
+  top: calc(50% - 50px);
+  left: calc(50% - 30px);
+}
+.character.sit-right {
+  width: 100px;
+  height: 100px;
+  background-position: -300px -100px;
+  top: calc(50% - 70px);
+  left: calc(50% - 20px);
+}
+.character.sit-left {
+  width: 100px;
+  height: 100px;
+  background-position: -200px 0;
+  top: calc(50% - 50px);
+  left: calc(50% - 60px);
+}
 
 .museu button {
   border: none;

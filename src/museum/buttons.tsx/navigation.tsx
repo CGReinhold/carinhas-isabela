@@ -32,17 +32,17 @@ const NavigationButtons: React.VFC<NavigationButtonsProps> = ({ onUp, onDown, on
   return (
     <>
       <section className="move-buttons">
-        <button className="arrow-button up" onClick={onUp} disabled={!canMoveUp(coord) && !facesCarinha}>
+        <button className="arrow-button up" onClick={onUp} disabled={!canMoveUp(coord, dir) && !facesCarinha}>
           <img alt='up' src={arrowButton} />
         </button>
         <div>
-          <button className="arrow-button left" onClick={onLeft} disabled={!canMoveLeft(coord)}>
+          <button className="arrow-button left" onClick={onLeft} disabled={!canMoveLeft(coord, dir)}>
             <img alt='left' src={arrowButton} />
           </button>
-          <button className="arrow-button down" onClick={onDown} disabled={!canMoveDown(coord)}>
+          <button className="arrow-button down" onClick={onDown} disabled={!canMoveDown(coord, dir)}>
             <img alt='down' src={arrowButton} />
           </button>
-          <button className="arrow-button right" onClick={onRight} disabled={!canMoveRight(coord) && !facesCarinha}>
+          <button className="arrow-button right" onClick={onRight} disabled={!canMoveRight(coord, dir) && !facesCarinha}>
             <img alt='right' src={arrowButton} />
           </button>
         </div>

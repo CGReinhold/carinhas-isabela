@@ -1,5 +1,5 @@
 import map from '../museum/museumMap';
-import { Coordinate, Position } from '../model';
+import { Coordinate, Move, Position } from '../model';
 import { ICarinha } from '../museum/carinhas';
 import { Bench } from '../museum/benches';
 
@@ -55,3 +55,23 @@ export const isBehindWall = (coord: Coordinate): boolean => {
     return false;
   }
 };
+
+export const isSeated = (coord: Coordinate): boolean => {
+  try {
+    return map[coord.y][coord.x] === 3;
+    } catch {
+    return false;
+  }
+};
+
+export const getDirectionClass = (coord: Coordinate, dir: Move): string => {
+  if (!isSeated(coord)) return dir;
+
+  switch (dir) {
+    case 'up': return 'sit-down';
+    case 'down': return 'sit-up';
+    case 'right': return 'sit-left';
+    case 'left': return 'sit-right';
+    default: return dir;
+  }
+}
