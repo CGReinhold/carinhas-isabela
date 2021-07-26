@@ -111,6 +111,7 @@ const Grid: React.VFC<{ grid: string[][]; onGridChange(grid: string[][]): void; 
         style={{ backgroundColor: grid[row][column] }}
         onMouseOver={(e) => over(e, row, column)}
         onClick={() => click(row, column)}
+        onMouseDown={() => click(row, column)}
       />
     ));
   };
