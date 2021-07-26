@@ -16,7 +16,6 @@ import euforia from '../assets/museu/euforia.png';
 import falsidade from '../assets/museu/falsidade.png';
 import frieza from '../assets/museu/frieza.png';
 import histeria from '../assets/museu/histeria.png';
-import histeriaBig from '../assets/museu/histeriaBig.png';
 import ilusao from '../assets/museu/ilusao.png';
 import indiferenca from '../assets/museu/indiferenca.png';
 import inocencia from '../assets/museu/inocencia.png';
@@ -35,6 +34,14 @@ import surpresa from '../assets/museu/surpresa.png';
 import tedio from '../assets/museu/tedio.png';
 import tolice from '../assets/museu/tolice.png';
 import tranquilidade from '../assets/museu/tranquilidade.png';
+
+import carinhoBig from '../assets/museu/carinhoBig.png';
+import complexidadeBig from '../assets/museu/complexidadeBig.png';
+import friezaBig from '../assets/museu/friezaBig.png';
+import histeriaBig from '../assets/museu/histeriaBig.png';
+import indiferencaBig from '../assets/museu/indiferencaBig.png';
+import inocenciaBig from '../assets/museu/inocenciaBig.png';
+import surpresaBig from '../assets/museu/surpresaBig.png';
 
 import credits from '../assets/museu/credits.png';
 import intro from '../assets/museu/intro.png';
@@ -76,7 +83,7 @@ const carinhas: ICarinha[] = [
     y: 5,
     src: frieza,
     dir: 'right',
-    description: <Carinha name='Frieza' />,
+    description: <Carinha name='Frieza' image={friezaBig} />,
   },
   {
     key: 'histeria',
@@ -100,7 +107,7 @@ const carinhas: ICarinha[] = [
     y: 7,
     src: indiferenca,
     dir: 'left',
-    description: <Carinha name='Indiferença' />,
+    description: <Carinha name='Indiferença' image={indiferencaBig} />,
   },
   {
     key: 'inocencia',
@@ -108,7 +115,7 @@ const carinhas: ICarinha[] = [
     y: 5,
     src: inocencia,
     dir: 'right',
-    description: <Carinha name='Inocência' />,
+    description: <Carinha name='Inocência' image={inocenciaBig} />,
   },
   {
     key: 'surpresa',
@@ -116,7 +123,7 @@ const carinhas: ICarinha[] = [
     y: 13,
     src: surpresa,
     dir: 'left',
-    description: <Carinha name='Surpresa' />,
+    description: <Carinha name='Surpresa' image={surpresaBig} />,
   },
   {
     key: 'carinho',
@@ -124,7 +131,7 @@ const carinhas: ICarinha[] = [
     y: 5,
     src: carinho,
     dir: 'right',
-    description: <Carinha name='Carinho' />,
+    description: <Carinha name='Carinho' image={carinhoBig} />,
   },
   {
     key: 'complexidade',
@@ -132,7 +139,7 @@ const carinhas: ICarinha[] = [
     y: 5,
     src: complexidade,
     dir: 'right',
-    description: <Carinha name='Complexidade' />,
+    description: <Carinha name='Complexidade' image={complexidadeBig} />,
   },
   {
     key: 'artificialismo',

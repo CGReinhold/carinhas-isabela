@@ -29,6 +29,39 @@
   background-repeat: no-repeat;
 }
 
+.character.animate {
+  animation-name: start;
+  animation-duration: 1s;
+  animation-timing-function: linear;
+}
+
+@keyframes start {
+  0%   {
+    top: calc(0% - 50px);
+    transform: rotate(0deg);
+  }
+  20%  {
+    top: calc(10% - 50px);
+    transform: rotate(70deg);
+  }
+  40%  {
+    top: calc(20% - 50px);
+    transform: rotate(140deg);
+  }
+  60%  {
+    top: calc(30% - 50px);
+    transform: rotate(210deg);
+  }
+  80%  {
+    top: calc(40% - 50px);
+    transform: rotate(280deg);
+  }
+  100% {
+    top: calc(50% - 50px);
+    transform: rotate(360deg);
+  }
+}
+
 .character.up {
   width: 100px;
   height: 100px;

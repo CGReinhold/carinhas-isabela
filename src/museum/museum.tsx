@@ -4,7 +4,7 @@ import grid from '../assets/museu/grid.png';
 import './museum.css';
 import { useState } from 'react';
 import { useCallback } from 'react';
-import { getMapPosition, isBehindWall, getDirectionClass } from '../utils/Positions';
+import { getMapPosition, isBehindWall, getDirectionClass, isSeated } from '../utils/Positions';
 import { canMove, getFacedCarinha } from '../utils/Movement';
 import carinhas, { ICarinha } from './carinhas';
 import InfoBox from './infoBox';
@@ -13,6 +13,7 @@ import NavigationButtons from './buttons.tsx/navigation';
 import LeaveButton from './buttons.tsx/leave';
 import Benches from './components/benches';
 import Carinhas from './components/carinhas';
+import { useEffect } from 'react';
 
 const initialPosition = {
   x: 1,
@@ -29,12 +30,19 @@ const Museum = () => {
     coord: initialPosition,
     dir: 'up',
   });
-  // const [dir, setDir] = useState<Move>('up');
-  const [faced, setFaced] = useState<ICarinha | undefined>(carinhas.find(c => c.key === 'intro'));
-  const charClass = `character ${getDirectionClass(coord.coord, coord.dir)}`;
+  const [started, setStarted] = useState<boolean>(false);
+  const [faced, setFaced] = useState<ICarinha | undefined>(undefined);
+  const charClass = `character ${getDirectionClass(coord.coord, coord.dir)} ${started ? '' : 'animate'}`;
+
+  useEffect(() => {
+    setTimeout(() => {
+      setStarted(true);
+      setFaced(carinhas.find(c => c.key === 'intro'));
+    }, 1100)
+  }, []);
 
   const onUp = useCallback(() => {
-    if (!faced) {
+    if (started && !faced) {
       setCoord(curr => {
         if (canMove('up', curr.coord, curr.dir)) {
           return {
@@ -42,13 +50,20 @@ const Museum = () => {
             dir: 'up',
           };
         }
+        if (!isSeated(curr.coord)) {
+          return {
+            coord: curr.coord,
+            dir: 'up',
+          };
+        }
+
         return curr;
        });
     }
-  }, [faced]);
+  }, [started, faced]);
 
   const onDown = useCallback(() => {
-    if (!faced) {
+    if (started && !faced) {
       setCoord(curr => {
         if (canMove('down', curr.coord, curr.dir)) {
           return {
@@ -56,13 +71,20 @@ const Museum = () => {
             dir: 'down',
           };
         }
+        if (!isSeated(curr.coord)) {
+          return {
+            coord: curr.coord,
+            dir: 'down',
+          };
+        }
+        
         return curr;
        });
     }
-  }, [faced]);
+  }, [started, faced]);
 
   const onRight = useCallback(() => {
-    if (!faced) {
+    if (started && !faced) {
       setCoord(curr => {
         if (canMove('right', curr.coord, curr.dir)) {
           return {
@@ -70,13 +92,20 @@ const Museum = () => {
             dir: 'right',
           };
         }
+        if (!isSeated(curr.coord)) {
+          return {
+            coord: curr.coord,
+            dir: 'right',
+          };
+        }
+        
         return curr;
        });
     }
-  }, [faced]);
+  }, [started, faced]);
 
   const onLeft = useCallback(() => {
-    if (!faced) {
+    if (started && !faced) {
       setCoord(curr => {
         if (canMove('left', curr.coord, curr.dir)) {
           return {
@@ -84,10 +113,17 @@ const Museum = () => {
             dir: 'left',
           };
         }
+        if (!isSeated(curr.coord)) {
+          return {
+            coord: curr.coord,
+            dir: 'left',
+          };
+        }
+        
         return curr;
        });
     }
-  }, [faced]);
+  }, [started, faced]);
 
   const onSee = useCallback(() => setFaced(getFacedCarinha(coord.dir, coord.coord)), [coord.coord, coord.dir]);
 
