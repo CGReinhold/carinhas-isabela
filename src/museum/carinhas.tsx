@@ -35,10 +35,16 @@ import tedio from '../assets/museu/tedio.png';
 import tolice from '../assets/museu/tolice.png';
 import tranquilidade from '../assets/museu/tranquilidade.png';
 
+import artificialismoBig from '../assets/museu/artificialismoBig.png';
+import calmaBig from '../assets/museu/calmaBig.png';
 import carinhoBig from '../assets/museu/carinhoBig.png';
 import complexidadeBig from '../assets/museu/complexidadeBig.png';
+import crencaBig from '../assets/museu/crencaBig.png';
+import duvidasBig from '../assets/museu/duvidasBig.png';
+import falsidadeBig from '../assets/museu/falsidadeBig.png';
 import friezaBig from '../assets/museu/friezaBig.png';
 import histeriaBig from '../assets/museu/histeriaBig.png';
+import ilusaoBig from '../assets/museu/ilusaoBig.png';
 import indiferencaBig from '../assets/museu/indiferencaBig.png';
 import inocenciaBig from '../assets/museu/inocenciaBig.png';
 import surpresaBig from '../assets/museu/surpresaBig.png';
@@ -75,7 +81,7 @@ const carinhas: ICarinha[] = [
     y: 11,
     src: falsidade,
     dir: 'left',
-    description: <Carinha name='Falsidade' />,
+    description: <Carinha name='Falsidade' image={falsidadeBig} />,
   },
   {
     key: 'frieza',
@@ -99,7 +105,7 @@ const carinhas: ICarinha[] = [
     y: 9,
     src: ilusao,
     dir: 'left',
-    description: <Carinha name='Ilusão' />,
+    description: <Carinha name='Ilusão' image={ilusaoBig} />,
   },
   {
     key: 'indiferenca',
@@ -147,7 +153,7 @@ const carinhas: ICarinha[] = [
     y: 14,
     src: artificialismo,
     dir: 'left',
-    description: <Carinha name='Artificialismo' />,
+    description: <Carinha name='Artificialismo' image={artificialismoBig} />,
   },
   {
     key: 'duvidas',
@@ -155,7 +161,7 @@ const carinhas: ICarinha[] = [
     y: 12,
     src: duvidas,
     dir: 'right',
-    description: <Carinha name='Dúvidas' />,
+    description: <Carinha name='Dúvidas' image={duvidasBig} />,
   },
   {
     key: 'calma',
@@ -163,7 +169,7 @@ const carinhas: ICarinha[] = [
     y: 16,
     src: calma,
     dir: 'left',
-    description: <Carinha name='Calma' />,
+    description: <Carinha name='Calma' image={calmaBig} />,
   },
   {
     key: 'crenca',
@@ -171,7 +177,7 @@ const carinhas: ICarinha[] = [
     y: 19,
     src: crenca,
     dir: 'left',
-    description: <Carinha name='Crença' />,
+    description: <Carinha name='Crença' image={crencaBig} />,
   },
   {
     key: 'descrenca',
