@@ -3,7 +3,7 @@ functions = "./functions"
 
 [[redirects]]
   from = "https://museum.carinhas.online/"
-  to = "https://carinhas.online/museum/"
+  to = "https://carinhas.netlify.app/museum/"
   status = 200
   force = true
   [redirects.headers]
