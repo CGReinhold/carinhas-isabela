@@ -1,11 +1,13 @@
 import './Header.css';
 import { useEffect } from 'react';
-import { redirect } from 'react-router-dom';
+import { useHistory } from 'react-router-dom';
 
 function Header() {
+  const history = useHistory();
+
   useEffect(() => {
     if (window.location.host.startsWith('museum')) {
-      redirect('museum')
+      history.push('/museum')
     }
   }, []);
   
