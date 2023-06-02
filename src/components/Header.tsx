@@ -9,7 +9,7 @@ function Header() {
     if (window.location.host.startsWith('museum')) {
       history.push('/museum')
     }
-  }, []);
+  }, [history]);
   
   return (
     <header>
