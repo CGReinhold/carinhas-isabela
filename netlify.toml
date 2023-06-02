@@ -6,6 +6,3 @@ functions = "./functions"
   to = "https://carinhas.netlify.app/museum/"
   status = 200
   force = true
-  [redirects.headers]
-    X-From = "Netlify"
-    X-Api-Key = "some-api-key-string"
