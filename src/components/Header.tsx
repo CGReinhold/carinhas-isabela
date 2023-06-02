@@ -1,6 +1,14 @@
 import './Header.css';
+import { useEffect } from 'react';
+import { redirect } from 'react-router-dom';
 
 function Header() {
+  useEffect(() => {
+    if (window.location.host.startsWith('museum')) {
+      redirect('museum')
+    }
+  }, []);
+  
   return (
     <header>
       <span>Carinhas.co</span>
