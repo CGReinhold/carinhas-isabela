@@ -16,11 +16,12 @@ function App() {
   return (
     <Router>
       <Switch>
-        <Route path="/museum">
+        <Route path="/">
           <img alt='analytics' src="/.netlify/functions/analytics" referrerPolicy="origin-when-cross-origin" style={{ height: 1, width: 1, position: 'absolute' }} />
           <Museum />
         </Route>
-        <Route path="/">
+        {/*
+        <Route path="/home">
           <div className="app">
             <img alt='analytics' src="/.netlify/functions/analytics" referrerPolicy="origin-when-cross-origin" style={{ height: 1, width: 1, position: 'absolute' }} />
             <Header />
@@ -29,7 +30,8 @@ function App() {
             <HowWeAre />
             <WhereAreWe />
           </div>
-        </Route>
+        </Route> 
+        */}
       </Switch>
     </Router>
   );
