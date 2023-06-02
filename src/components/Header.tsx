@@ -1,16 +1,6 @@
 import './Header.css';
-import { useEffect } from 'react';
-import { useHistory } from 'react-router-dom';
 
 function Header() {
-  const history = useHistory();
-
-  useEffect(() => {
-    if (window.location.host.startsWith('museum')) {
-      history.push('/museum')
-    }
-  }, [history]);
-  
   return (
     <header>
       <span>Carinhas.co</span>
