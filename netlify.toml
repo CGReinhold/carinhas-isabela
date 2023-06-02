@@ -2,8 +2,8 @@
 functions = "./functions"
 
 [[redirects]]
-  from = "https://museum.carinhas.online"
-  to = "https://carinhas.online/museum"
+  from = "https://museum.carinhas.online/"
+  to = "https://carinhas.online/museum/"
   status = 200
   force = true
   [redirects.headers]
