@@ -12,7 +12,7 @@ interface CustomProps {
 const COLUMN_COUNT = 32;
 const ROW_COUNT = 32;
 const INITIAL_GRID = Array.from({ length: ROW_COUNT }).map(() => Array.from({ length: COLUMN_COUNT }).map(() => ''));
-const translations = {
+const translations: Record<string, string> = {
   pt: 'Carregando...',
   en: 'Loading...'
 }

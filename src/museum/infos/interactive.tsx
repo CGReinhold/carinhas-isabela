@@ -1,4 +1,4 @@
-const translations = {
+const translations: Record<string, JSX.Element> = {
   pt: (
     <>
       <p>Esta é uma área interativa.</p>

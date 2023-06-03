@@ -1,6 +1,6 @@
 import Email from "./email";
 
-const translations = {
+const translations: Record<string, JSX.Element> = {
   pt: (
     <>
       <p>Carinhas por: <a href="https://www.instagram.com/carinhas.co/">Isabela Reinhold</a></p>

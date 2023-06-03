@@ -1,6 +1,6 @@
 import Email from "./email";
 
-const translations = {
+const translations: Record<string, string> = {
   pt: 'Aguarde para novas exposições.',
   en: 'Wait for new exhibitions.'
 }

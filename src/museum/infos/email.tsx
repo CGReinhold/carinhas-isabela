@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './email.css';
 
-const translations = {
+const translations: Record<string, { description: string; send: string; sent: string }> = {
   pt: {
     description: 'Adicione seu email para saber de novas exposições',
     send: 'Enviar',
