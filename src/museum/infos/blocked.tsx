@@ -1,4 +1,4 @@
-const translations = {
+const translations: Record<string, string> = {
   pt: 'Esta área só está aberta para experiência desktop.',
   en: 'This area is exclusive for desktop users'
 }
