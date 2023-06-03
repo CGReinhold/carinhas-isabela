@@ -1,6 +1,19 @@
 import React, { useState } from 'react';
 import './email.css';
 
+const translations = {
+  pt: {
+    description: 'Adicione seu email para saber de novas exposições',
+    send: 'Enviar',
+    sent: 'Enviado!'
+  },
+  en: {
+    description: 'Add your email to be notified of new exhibitions',
+    send: 'Send',
+    sent: 'Sent!'
+  }
+}
+
 const Email: React.FC = () => {
   const [email, setEmail] = useState<string>('');
   const [sent, setSent] = useState<boolean>(false);
@@ -24,12 +37,12 @@ const Email: React.FC = () => {
 
   return (
     <form className='email' onSubmit={submit}>
-      <p>Adicione seu email para saber de novas exposições</p>
+      <p>{translations[window.location.pathname.substring(1)]?.description || translations['pt'].description}</p>
       <div>
         <input placeholder='email' value={email} onChange={handleChange}/>
-        <button type='submit'>Enviar</button>
+        <button type='submit'>{translations[window.location.pathname.substring(1)]?.send || translations['pt'].send}</button>
       </div>
-      {sent && <span>Enviado!</span>}
+      {sent && <span>{translations[window.location.pathname.substring(1)]?.sent || translations['pt'].sent}</span>}
     </form>
   );
 }

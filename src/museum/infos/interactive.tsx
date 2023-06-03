@@ -1,9 +1,25 @@
+const translations = {
+  pt: (
+    <>
+      <p>Esta é uma área interativa.</p>
+      <p>Escolha um quadro e faça a sua própria obra.</p>
+    </>
+  ),
+  en: (
+    <>
+      <p>This is an interactive area.</p>
+      <p>Pick a frame and do your own painting.</p>
+    </>
+  )
+}
+
 const Interactive: React.FC = () => {
   return (
     <div>
-      <p>Esta é uma área interativa.</p>
-      <p>Escolha um quadro e faça a sua própria obra.</p>
-      <p>~ Ainda em progresso ~</p>
+      {
+        translations[window.location.pathname.substring(1)] ||
+        translations['pt']
+      }
     </div>
   );
 }
