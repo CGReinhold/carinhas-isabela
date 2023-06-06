@@ -41,6 +41,7 @@ import carinhoBig from '../assets/museu/carinhoBig.png';
 import complexidadeBig from '../assets/museu/complexidadeBig.png';
 import crencaBig from '../assets/museu/crencaBig.png';
 import descrencaBig from '../assets/museu/descrencaBig.png';
+import despreocupacaoBig from '../assets/museu/despreocupacaoBig.png';
 import duvidasBig from '../assets/museu/duvidasBig.png';
 import falsidadeBig from '../assets/museu/falsidadeBig.png';
 import friezaBig from '../assets/museu/friezaBig.png';
@@ -48,6 +49,8 @@ import histeriaBig from '../assets/museu/histeriaBig.png';
 import ilusaoBig from '../assets/museu/ilusaoBig.png';
 import indiferencaBig from '../assets/museu/indiferencaBig.png';
 import inocenciaBig from '../assets/museu/inocenciaBig.png';
+import miseriaBig from '../assets/museu/miseriaBig.png';
+import ocultacaoBig from '../assets/museu/ocultacaoBig.png';
 import ordinariedadeBig from '../assets/museu/ordinariedadeBig.png';
 import perfeicaoBig from '../assets/museu/perfeicaoBig.png';
 import reflexaoBig from '../assets/museu/reflexaoBig.png';
@@ -198,7 +201,7 @@ const carinhas: ICarinha[] = [
     y: 17,
     src: miseria,
     dir: 'left',
-    description: <Carinha name='Miséria' />,
+    description: <Carinha name='Miséria' image={miseriaBig} />,
   },
   {
     key: 'despreocupacao',
@@ -206,7 +209,7 @@ const carinhas: ICarinha[] = [
     y: 7,
     src: despreocupacao,
     dir: 'right',
-    description: <Carinha name='Despreocupação' />,
+    description: <Carinha name='Despreocupação' image={despreocupacaoBig} />,
   },
   {
     key: 'ocultacao',
@@ -214,7 +217,7 @@ const carinhas: ICarinha[] = [
     y: 13,
     src: ocultacao,
     dir: 'left',
-    description: <Carinha name='Ocultação' />,
+    description: <Carinha name='Ocultação' image={ocultacaoBig} />,
   },
   {
     key: 'ordinariedade',
