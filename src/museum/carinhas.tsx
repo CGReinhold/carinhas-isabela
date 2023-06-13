@@ -38,23 +38,35 @@ import tranquilidade from '../assets/museu/tranquilidade.png';
 import artificialismoBig from '../assets/museu/artificialismoBig.png';
 import calmaBig from '../assets/museu/calmaBig.png';
 import carinhoBig from '../assets/museu/carinhoBig.png';
-import complexidadeBig from '../assets/museu/complexidadeBig.png';
 import crencaBig from '../assets/museu/crencaBig.png';
+import complexidadeBig from '../assets/museu/complexidadeBig.png';
+import criatividadeBig from '../assets/museu/criatividadeBig.png';
 import descrencaBig from '../assets/museu/descrencaBig.png';
 import despreocupacaoBig from '../assets/museu/despreocupacaoBig.png';
+import devaneioBig from '../assets/museu/devaneioBig.png';
+import diversaoBig from '../assets/museu/diversaoBig.png';
 import duvidasBig from '../assets/museu/duvidasBig.png';
+import euforiaBig from '../assets/museu/euforiaBig.png';
 import falsidadeBig from '../assets/museu/falsidadeBig.png';
 import friezaBig from '../assets/museu/friezaBig.png';
 import histeriaBig from '../assets/museu/histeriaBig.png';
 import ilusaoBig from '../assets/museu/ilusaoBig.png';
 import indiferencaBig from '../assets/museu/indiferencaBig.png';
 import inocenciaBig from '../assets/museu/inocenciaBig.png';
+import levezaBig from '../assets/museu/levezaBig.png';
 import miseriaBig from '../assets/museu/miseriaBig.png';
+import mudancaBig from '../assets/museu/mudancaBig.png';
 import ocultacaoBig from '../assets/museu/ocultacaoBig.png';
 import ordinariedadeBig from '../assets/museu/ordinariedadeBig.png';
+import paranoiaBig from '../assets/museu/paranoiaBig.png';
+import pavorBig from '../assets/museu/pavorBig.png';
 import perfeicaoBig from '../assets/museu/perfeicaoBig.png';
+import plenitudeBig from '../assets/museu/plenitudeBig.png';
 import reflexaoBig from '../assets/museu/reflexaoBig.png';
+import sossegoBig from '../assets/museu/sossegoBig.png';
 import surpresaBig from '../assets/museu/surpresaBig.png';
+import tedioBig from '../assets/museu/tedioBig.png';
+import toliceBig from '../assets/museu/toliceBig.png';
 import tranquilidadeBig from '../assets/museu/tranquilidadeBig.png';
 
 import credits from '../assets/museu/credits.png';
@@ -241,7 +253,7 @@ const carinhas: ICarinha[] = [
     y: 16,
     src: plenitude,
     dir: 'left',
-    description: <Carinha name='Plenitude' />,
+    description: <Carinha name='Plenitude' image={plenitudeBig} />,
   },
   {
     key: 'reflexao',
@@ -257,7 +269,7 @@ const carinhas: ICarinha[] = [
     y: 12,
     src: tedio,
     dir: 'left',
-    description: <Carinha name='Tédio' />,
+    description: <Carinha name='Tédio' image={tedioBig} />,
   },
   {
     key: 'tolice',
@@ -265,7 +277,7 @@ const carinhas: ICarinha[] = [
     y: 19,
     src: tolice,
     dir: 'left',
-    description: <Carinha name='Tolice' />,
+    description: <Carinha name='Tolice' image={toliceBig} />,
   },
   {
     key: 'tranquilidade',
@@ -281,7 +293,7 @@ const carinhas: ICarinha[] = [
     y: 5,
     src: diversao,
     dir: 'right',
-    description: <Carinha name='Diversão' />,
+    description: <Carinha name='Diversão' image={diversaoBig} />,
   },
   {
     key: 'euforia',
@@ -289,7 +301,7 @@ const carinhas: ICarinha[] = [
     y: 7,
     src: euforia,
     dir: 'right',
-    description: <Carinha name='Euforia' />,
+    description: <Carinha name='Euforia' image={euforiaBig} />,
   },
   {
     key: 'criatividade',
@@ -297,7 +309,7 @@ const carinhas: ICarinha[] = [
     y: 19,
     src: criatividade,
     dir: 'left',
-    description: <Carinha name='Criatividade' />,
+    description: <Carinha name='Criatividade' image={criatividadeBig} />,
   },
   {
     key: 'devaneio',
@@ -305,7 +317,7 @@ const carinhas: ICarinha[] = [
     y: 17,
     src: devaneio,
     dir: 'left',
-    description: <Carinha name='Devaneio' />,
+    description: <Carinha name='Devaneio' image={devaneioBig} />,
   },
   {
     key: 'leveza',
@@ -313,7 +325,7 @@ const carinhas: ICarinha[] = [
     y: 15,
     src: leveza,
     dir: 'left',
-    description: <Carinha name='Leveza' />,
+    description: <Carinha name='Leveza' image={levezaBig} />,
   },
   {
     key: 'paranoia',
@@ -321,7 +333,7 @@ const carinhas: ICarinha[] = [
     y: 13,
     src: paranoia,
     dir: 'left',
-    description: <Carinha name='Paranoia' />,
+    description: <Carinha name='Paranoia' image={paranoiaBig} />,
   },
   {
     key: 'sossego',
@@ -329,7 +341,7 @@ const carinhas: ICarinha[] = [
     y: 11,
     src: sossego,
     dir: 'left',
-    description: <Carinha name='Sossego' />,
+    description: <Carinha name='Sossego' image={sossegoBig} />,
   },
 
 
@@ -339,7 +351,7 @@ const carinhas: ICarinha[] = [
     y: 7,
     src: mudanca,
     dir: 'right',
-    description: <Carinha name='Mudança' />,
+    description: <Carinha name='Mudança' image={mudancaBig} />,
   },
   {
     key: 'pavor',
@@ -347,7 +359,7 @@ const carinhas: ICarinha[] = [
     y: 7,
     src: pavor,
     dir: 'right',
-    description: <Carinha name='Pavor' />,
+    description: <Carinha name='Pavor' image={pavorBig} />,
   },
 
 
