@@ -1,8 +1,0 @@
-[build]
-functions = "./functions"
-
-[[redirects]]
-  from = "https://museum.carinhas.online/"
-  to = "https://carinhas.netlify.app/museum/"
-  status = 200
-  force = true
